@@ -22,6 +22,10 @@ library(janitor)
 
 # read-in data ------------------------------------------------------------
 
+# load package
+devtools::load_all()
+
+
 # Every lazyloaded source dataset in data/, named by file (e.g.
 # `wdi_indicators`). Pipeline outputs and reference tables are left out (see
 # lazyload_exclusions() in R/etl_source_funs.R). A new source is picked up
@@ -50,6 +54,9 @@ var_lists <- get_variable_lists(db_variables)
 
 # 1. Change log for db_variables -----------------------------------------
 # ref_year: 2026
+
+# IMPORTANT: This section is for documenting changes made to the db_variables dictionary,
+# except for the changes made in etl_sorurce, that process is done afterwards in section 3. 
 
 # 1.1 WBL indicators: Update benchmark_dynamic_indicator and benchmark_dynamic_family_aggregate 
 
@@ -113,6 +120,7 @@ db_variables_2025 <- db_variables_2025 |>
       etl_source = NA_character_ # assigned by map_lazyload_data() in section 3
     )
   )
+
 
 # 2. Conflicting indicators analysis -------------------------------------------
 
