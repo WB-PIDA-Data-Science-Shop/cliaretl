@@ -5,7 +5,7 @@
 \alias{wb_country_list}
 \title{World Bank Country and Lending Groups}
 \format{
-A data frame with 762 rows and 4 variables:
+A data frame with 779 rows and 4 variables:
 \describe{
   \item{\code{country_code}}{character World Bank country code}
   \item{\code{country_name}}{character World Bank country name}

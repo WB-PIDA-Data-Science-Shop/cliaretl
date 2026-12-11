@@ -5,7 +5,7 @@
 \alias{wb_country_groups}
 \title{World Bank Country Group}
 \format{
-A data frame with 18 rows and 2 variables:
+A data frame with 19 rows and 2 variables:
 \describe{
   \item{\code{group_name}}{character Group name}
   \item{\code{group_category}}{character Group category (e.g., Economic, Income, Region, Fragility)}
