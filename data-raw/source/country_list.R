@@ -4,24 +4,25 @@ library(here)
 library(dplyr)
 library(readr)
 library(stringr)
+library(openxlsx)
+library(janitor)
+library(countrycode)
 
 # read-in -----------------------------------------------------------------
 # read in world bank standard country codes and mutate them to be compatible
 # with the other files
-wb_country_list_temp <- tempfile(fileext = ".xlsx")
 
 # Download the file
-# last updated: 7/27/2025
-download.file(
+# last updated: 12/10/2026
+wb_country_list_temp <- curl::curl_download(
   "https://ddh-openapi.worldbank.org/resources/DR0095333/download",
-  destfile = wb_country_list_temp,
-  mode = "wb"
-  )
+  destfile = tempfile(fileext = ".xlsx")
+)
 
-wb_country_list <- read_xlsx(
-  wb_country_list_temp,
-  sheet = "composition"
-) %>%
+wb_country_list <- wb_country_list_temp |>
+  read_xlsx(
+   sheet = "composition"
+) |>
   transmute(
     country_code = WB_Country_Code,
     country_name = WB_Country_Name,
@@ -50,6 +51,16 @@ wb_country_income_and_region <- read_xlsx(
     country_code != "CUB" &
       country_code != "PRK"
   )
+
+# fcv: duplicated from data-raw/source/fcv.R so that the fcv group can be
+# merged into wb_country_list and wb_country_groups within this script
+# note that starting in FY2027, the World Bank publishes two separate lists:
+# 1. Public FCV List and 2. Institutional Fragility List
+# for simplicity, we combine them
+# last updated: 7/21/2026
+fcv_input <- read.xlsx(
+  here("data-raw", "input", "wb", "fcv.xlsx")
+)
 
 wb_country_list_original <- read_rds(
   here("data-raw", "input", "wb", "wb_country_list.rds")
@@ -97,17 +108,48 @@ wb_country_groups_region <- tibble(
     group_name
   )
 
+wb_country_groups_fcv <- tibble(
+  group_name = "Fragile, Conflict and Violence (FCV)",
+  group_category = "Fragility"
+)
+
 wb_country_groups <- bind_rows(
   wb_country_groups_economic,
   wb_country_groups_income,
-  wb_country_groups_region
+  wb_country_groups_region,
+  wb_country_groups_fcv
 )
+
+# the fcv source uses its own country names (e.g. "Democratic Republic of
+# Congo"), so names are aligned to the WB standard to keep country_name
+# consistent across groups within wb_country_list
+fcv <- fcv_input |>
+  clean_names() |>
+  transmute(
+    country_name = country,
+    group = wb_country_groups_fcv[["group_name"]],
+    group_code = "FCV"
+  ) |>
+  mutate(
+    country_code = countrycode(country_name, origin = "country.name", dest = "wb")
+  ) |>
+  left_join(
+    wb_country_income_and_region |> select(country_code, wb_country_name = country_name),
+    by = "country_code"
+  ) |>
+  transmute(
+    country_code,
+    country_name = coalesce(wb_country_name, country_name),
+    group,
+    group_code
+  )
 
 wb_country_list <- wb_country_list |>
   inner_join(
     wb_country_groups |> select(group = group_name),
     by = "group"
   ) |>
+  bind_rows(fcv) |>
   mutate(
     country_name = if_else(
       country_name == "Vietnam",
@@ -126,16 +168,16 @@ wb_country_list |>
 # add metadata ------------------------------------------------------------
 
 wb_country_list <- wb_country_list |>
-  add_plmetadata(source = "https://ddh-openapi.worldbank.org/resources/DR0095333/download",
-                 other_info = "2026 CLASSIFICATION")
+  add_plmetadata(source = "https://ddh-openapi.worldbank.org/resources/DR0095333/download (Country group classification) and https://www.worldbank.org/en/topic/fragilityconflictviolence/brief/classification-of-fragile-and-conflict-affected-situations (FCV classification)",
+                 other_info = "2026 classification")
 
 wb_country_groups <- wb_country_groups |>
-  add_plmetadata(source = "https://ddh-openapi.worldbank.org/resources/DR0095333/download",
-                 other_info = "2026 CLASSIFICATION")
+  add_plmetadata(source = "https://ddh-openapi.worldbank.org/resources/DR0095333/download (Country group classification) and https://www.worldbank.org/en/topic/fragilityconflictviolence/brief/classification-of-fragile-and-conflict-affected-situations (FCV classification)",
+                 other_info = "2026 classification")
 
 wb_income_and_region <- wb_country_income_and_region |>
   add_plmetadata(source = "https://ddh-openapi.worldbank.org/resources/DR0095333/download",
-                 other_info = "2026 CLASSIFICATION")
+                 other_info = "2026 classification")
 
 # write-out ---------------------------------------------------------------
 usethis::use_data(wb_country_list, overwrite = TRUE)

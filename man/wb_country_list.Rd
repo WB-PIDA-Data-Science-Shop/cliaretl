@@ -14,7 +14,7 @@ A data frame with 762 rows and 4 variables:
 }
 }
 \source{
-https://ddh-openapi.worldbank.org/resources/DR0095333/download
+https://ddh-openapi.worldbank.org/resources/DR0095333/download (Country group classification) and https://www.worldbank.org/en/topic/fragilityconflictviolence/brief/classification-of-fragile-and-conflict-affected-situations (FCV classification)
 }
 \usage{
 wb_country_list

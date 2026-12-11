@@ -23,17 +23,17 @@
 #'   \item{\code{group}}{character Country group}
 #'   \item{\code{group_code}}{character Country group code}
 #'}
-#' @source https://ddh-openapi.worldbank.org/resources/DR0095333/download
+#' @source https://ddh-openapi.worldbank.org/resources/DR0095333/download (Country group classification) and https://www.worldbank.org/en/topic/fragilityconflictviolence/brief/classification-of-fragile-and-conflict-affected-situations (FCV classification)
 "wb_country_list"
 
 #' @title World Bank Country Group
-#' @description DATASET_DESCRIPTION
+#' @description A dataset containing the World Bank's country groups and their respective categories. This dataset is used to classify countries into different groups such as Economic, Income, Region, and Fragility, Conflict and Violence (FCV).
 #' @format A data frame with 18 rows and 2 variables:
 #' \describe{
 #'   \item{\code{group_name}}{character Group name}
-#'   \item{\code{group_category}}{character Group category (e.g., Economic, Region)}
+#'   \item{\code{group_category}}{character Group category (e.g., Economic, Income, Region, Fragility)}
 #'}
-#' @source https://ddh-openapi.worldbank.org/resources/DR0095333/download
+#' @source https://ddh-openapi.worldbank.org/resources/DR0095333/download (Country group classification) and https://www.worldbank.org/en/topic/fragilityconflictviolence/brief/classification-of-fragile-and-conflict-affected-situations (FCV classification)
 "wb_country_groups"
 
 #' @title PEFA Assessment Dataset (2016 Framework Indicators)
