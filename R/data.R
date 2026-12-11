@@ -16,7 +16,7 @@
 
 #' @title World Bank Country and Lending Groups
 #' @description A dataset containing the World Bank's standard country codes, country names, and their respective groups and group codes. This dataset is used to identify countries and their classifications in various World Bank reports and analyses.
-#' @format A data frame with 762 rows and 4 variables:
+#' @format A data frame with 779 rows and 4 variables:
 #' \describe{
 #'   \item{\code{country_code}}{character World Bank country code}
 #'   \item{\code{country_name}}{character World Bank country name}
@@ -28,7 +28,7 @@
 
 #' @title World Bank Country Group
 #' @description A dataset containing the World Bank's country groups and their respective categories. This dataset is used to classify countries into different groups such as Economic, Income, Region, and Fragility, Conflict and Violence (FCV).
-#' @format A data frame with 18 rows and 2 variables:
+#' @format A data frame with 19 rows and 2 variables:
 #' \describe{
 #'   \item{\code{group_name}}{character Group name}
 #'   \item{\code{group_category}}{character Group category (e.g., Economic, Income, Region, Fragility)}
