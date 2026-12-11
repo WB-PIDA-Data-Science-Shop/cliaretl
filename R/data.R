@@ -16,24 +16,24 @@
 
 #' @title World Bank Country and Lending Groups
 #' @description A dataset containing the World Bank's standard country codes, country names, and their respective groups and group codes. This dataset is used to identify countries and their classifications in various World Bank reports and analyses.
-#' @format A data frame with 762 rows and 4 variables:
+#' @format A data frame with 779 rows and 4 variables:
 #' \describe{
 #'   \item{\code{country_code}}{character World Bank country code}
 #'   \item{\code{country_name}}{character World Bank country name}
 #'   \item{\code{group}}{character Country group}
 #'   \item{\code{group_code}}{character Country group code}
 #'}
-#' @source https://ddh-openapi.worldbank.org/resources/DR0095333/download
+#' @source https://ddh-openapi.worldbank.org/resources/DR0095333/download (Country group classification) and https://www.worldbank.org/en/topic/fragilityconflictviolence/brief/classification-of-fragile-and-conflict-affected-situations (FCV classification)
 "wb_country_list"
 
 #' @title World Bank Country Group
-#' @description DATASET_DESCRIPTION
-#' @format A data frame with 18 rows and 2 variables:
+#' @description A dataset containing the World Bank's country groups and their respective categories. This dataset is used to classify countries into different groups such as Economic, Income, Region, and Fragility, Conflict and Violence (FCV).
+#' @format A data frame with 19 rows and 2 variables:
 #' \describe{
 #'   \item{\code{group_name}}{character Group name}
-#'   \item{\code{group_category}}{character Group category (e.g., Economic, Region)}
+#'   \item{\code{group_category}}{character Group category (e.g., Economic, Income, Region, Fragility)}
 #'}
-#' @source https://ddh-openapi.worldbank.org/resources/DR0095333/download
+#' @source https://ddh-openapi.worldbank.org/resources/DR0095333/download (Country group classification) and https://www.worldbank.org/en/topic/fragilityconflictviolence/brief/classification-of-fragile-and-conflict-affected-situations (FCV classification)
 "wb_country_groups"
 
 #' @title PEFA Assessment Dataset (2016 Framework Indicators)
