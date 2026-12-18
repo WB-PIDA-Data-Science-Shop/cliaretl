@@ -103,6 +103,60 @@ db_variables_updated <- db_variables_updated |>
     )
   )
 
+# 1.3 EFI API decommissioned: remove indicators with no Data360 source
+# The EFI API is gone, so d360_efi_api.R now pulls every former EFI indicator
+# from Data360 (WWBI by dimension filters, IMF COFOG for general government,
+# S13, from 2017 only). Metadata rows tagged "EFI" are now tagged "Data360".
+# The indicators below have no source left and are removed from the dictionary:
+# - wb_wdi_iq_sci_mthd, wb_wdi_iq_sci_prdc: the Statistical Capacity Indicator
+#   was retired by the World Bank (replaced by the SPI, see spi.R)
+# - wb_wdi_si_pov_mdim, wb_wdi_si_pov_mdim_it, wb_wdi_si_pov_mdim_xq: only came
+#   from EFI; wdi_indicators does not carry them
+# - imf_gfscofog_gelp_g14_gdp_pt: public health services (COFOG GF074) has no
+#   observations in Data360
+# The 10 WB.gti metadata rows were removed too; they were never dictionary
+# variables (they were summed into the wb_gtmi_* columns, and Data360 holds
+# GTMI for 2022 only).
+removed_variables <- c(
+  "wb_wdi_iq_sci_mthd",
+  "wb_wdi_iq_sci_prdc",
+  "wb_wdi_si_pov_mdim",
+  "wb_wdi_si_pov_mdim_it",
+  "wb_wdi_si_pov_mdim_xq",
+  "imf_gfscofog_gelp_g14_gdp_pt"
+)
+
+# a typo here would silently remove nothing
+stopifnot(all(removed_variables %in% db_variables_updated[["variable"]]))
+
+db_variables_updated <- db_variables_updated |>
+  filter(!variable %in% removed_variables)
+
+# 1.4 WWBI: add the public female-to-male wage ratio
+# Pulled from Data360 using the mean (WB_WWBI_MEAN) rather than the median.
+db_variables_updated <- db_variables_updated |>
+  addnew_db_variables(
+    new_rows = tibble::tibble(
+      api_id = NA,
+      variable = "wb_wwbi_bi_wag_pubs_fm",
+      var_name = "Female to male wage ratio in the public sector",
+      var_level = "indicator",
+      family_var = "vars_hrm",
+      family_name = "Public Human Resource Management Institutions",
+      family_order = 7,
+      processing = NA,
+      description = "Female to male wage ratio in the public sector, based on mean wages.",
+      description_short = "Female to male wage ratio in the public sector, based on mean wages.",
+      source = "WWBI",
+      benchmarked_ctf = "No",
+      benchmark_static_family_aggregate_download = NA,
+      benchmark_dynamic_indicator = NA,
+      benchmark_dynamic_family_aggregate = NA,
+      rank_id = NA,
+      etl_source = NA_character_ # assigned by map_lazyload_data() in 01-extraction.R
+    )
+  )
+
 # export data -----------------------------------------------------
 # Written to a separate file rather than over the previous year's dictionary:
 # this script always starts from that untouched file, so re-running it stays

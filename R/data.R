@@ -403,7 +403,6 @@
 #'   \item{imf_gfscofog_gel_g14_gdp_pt}{Expenditure on health, Percent of GDP}
 #'   \item{imf_gfscofog_gelh_g14_gdp_pt}{Expenditure on hospital services, Percent of GDP}
 #'   \item{imf_gfscofog_gelm_g14_gdp_pt}{Expenditure on medical products, appliances, & equip, Percent of GDP}
-#'   \item{imf_gfscofog_gelp_g14_gdp_pt}{Expenditure on public health services, Percent of GDP}
 #'   \item{imf_gfscofog_gelr_g14_gdp_pt}{Expenditure on health R&D, Percent of GDP}
 #'   \item{imf_gfscofog_gelto_g14_pt}{Expenditure on health, Percent of total expenditure}
 #'   \item{imf_gfscofog_genb_g14_gdp_pt}{Expenditure on biodiversity & landscape protection, Percent of GDP}
@@ -428,12 +427,7 @@
 #'   \item{imf_gfscofog_gespto_g14_pt}{Expenditure on social protection, Percent of total expenditure}
 #'   \item{imf_gfscofog_gespu_g14_gdp_pt}{Expenditure on unemployment, Percent of GDP}
 #'   \item{imf_gfscofog_geto_g14_gdp_pt}{Expenditure, Percent of GDP}
-#'   \item{wb_wdi_iq_sci_mthd}{Methodology assessment of statistical capacity (scale 0 - 100)}
-#'   \item{wb_wdi_iq_sci_prdc}{Periodicity and timeliness assessment of statistical capacity (scale 0 - 100)}
 #'   \item{wb_lpi_lp_lpi_cust_xq}{Logistics Performance Index: Efficiency of customs clearance processes (i.e. speed, simplicity and predictability of formalities) by border control agencies, including customs (scale 1-5)}
-#'   \item{wb_wdi_si_pov_mdim}{The percentage of people who are multidimensionally poor}
-#'   \item{wb_wdi_si_pov_mdim_it}{Average share of deprivations experienced by the poor}
-#'   \item{wb_wdi_si_pov_mdim_xq}{Multidimensional poverty index, children (population ages 0-17) (scale 0-1)}
 #'   \item{wb_wwbi_bi_emp_frml_pb_ed_zs}{Public sector employment, as a share of formal employment, by industry: Education}
 #'   \item{wb_wwbi_bi_emp_frml_pb_he_zs}{Public sector employment, as a share of formal employment, by industry: Health}
 #'   \item{wb_wwbi_bi_emp_frml_pb_zs}{Measures the number of public sector paid employees}
@@ -461,6 +455,7 @@
 #'   \item{wb_wwbi_bi_wag_prem_ed_gp}{Public sector wage premium, by industry: Education (compared to all private employees)}
 #'   \item{wb_wwbi_bi_wag_prem_he_gp}{Public sector wage premium, by industry: Health (compared to all private employees)}
 #'   \item{wb_wwbi_bi_wag_prem_pb_gp}{Percentage differences in public sector wages compared to private sector wages (in local currency units) controlling for education, age, gender, and location.}
+#'   \item{wb_wwbi_bi_wag_pubs_fm}{Female to male wage ratio in the public sector, based on mean wages.}
 #'   \item{wb_wwbi_bi_wag_totl_gd_zs}{General government wave bill in proportion to country GDP (based on PPP; 2009 dollars). The wage bill is defined as the total compensation (in cash or in-kind) payable to a government employee in exchange for work. Wage bill includes wages and salaries, allowances, and social security contributions made on behalf of employees to social insurance schemes.}
 #'   \item{wb_wwbi_bi_wag_totl_pb_zs}{Measures the total compensation (in cash or in-kind) payable to a government employee in exchange for work.}
 #'   \item{bs_bti_q1_2}{Measures whether all relevant groups in society agree about citizenship and accept the nation-state as legitimate}
@@ -562,7 +557,6 @@
 #'   \item \strong{imf_gfscofog_gel_g14_gdp_pt}: Expenditure on health, Percent of GDP. Level of current health expenditure expressed as a percentage of GDP.  Estimates of current health expenditures include healthcare goods and services consumed during each year. This indicator does not include capital health expenditures such as buildings, machinery, IT and stocks of vaccines for emergency or outbreaks.
 #'   \item \strong{imf_gfscofog_gelh_g14_gdp_pt}: Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP. They include both capital and current expenditures in the four main sectors: Business enterprise, Government, Higher education and Private non-profit. R&D covers basic research, applied research, and experimental development.
 #'   \item \strong{imf_gfscofog_gelm_g14_gdp_pt}: Expenditure on medical products, appliances, & equip (Percent of government expenditure on education)
-#'   \item \strong{imf_gfscofog_gelp_g14_gdp_pt}: Expenditure on public health services, Percent of GDP.Level of current health expenditure expressed as a percentage of GDP.  Estimates of current health expenditures include healthcare goods and services consumed during each year. This indicator does not include capital health expenditures such as buildings, machinery, IT and stocks of vaccines for emergency or outbreaks.
 #'   \item \strong{imf_gfscofog_gelr_g14_gdp_pt}: Expenditure on health R&D, Percent of GDP
 #'   \item \strong{imf_gfscofog_gelto_g14_pt}: Total expenditure on health as a percentage of gross domestic product
 #'   \item \strong{imf_gfscofog_genb_g14_gdp_pt}: Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP  on biodiversity & landscape protection
@@ -587,11 +581,6 @@
 #'   \item \strong{imf_gfscofog_gespto_g14_pt}: Social expenditure comprises cash benefits, direct in-kind provision of goods and services, and tax breaks with social purposes. Benefits may be targeted at low-income households, the elderly, disabled, sick, unemployed, or young persons. To be considered "social", programmes have to involve either redistribution of resources across households or compulsory participation. Social benefits are classified as public when general government (that is central, state, and local governments, including social security funds) controls the relevant financial flows. All social benefits not provided by general government are considered private. Private transfers between households are not considered as "social" and not included here. Net total social expenditure includes both public and private expenditure. It also accounts for the effect of the tax system by direct and indirect taxation and by tax breaks for social purposes. This indicator is measured as a percentage of GDP or USD per capita.
 #'   \item \strong{imf_gfscofog_gespu_g14_gdp_pt}: Public unemployment spending total, percent of GDP. Unemployment spending  are sub-part of the Government expenditure, percent of GDP
 #'   \item \strong{imf_gfscofog_geto_g14_gdp_pt}: Government expenditure, percent of GDP Percent of GDP. Source. https://www.imf.org/external/datamapper/exp@FPP/USA/FRA/JPN/GBR/SWE/ESP/ITA/ZAF/IND
-#'   \item \strong{wb_wdi_iq_sci_mthd}: The methodology indicator measures a country’s ability to adhere to internationally recommended standards and methods. The methodology score is calculated as the weighted average of 10 underlying indicator scores. The final methodology score contributes 1/3 of the overall Statistical Capacity Indicator score
-#'   \item \strong{wb_wdi_iq_sci_prdc}: The periodicity and timeliness indicator assesses the availability and periodicity of key socioeconomic indicators. It measures the extent to which data are made accessible to users through transformation of source data into timely statistical outputs. The periodicity score is calculated as the weighted average of 10 underlying indicator scores. The final periodicity score contributes 1/3 of the overall Statistical Capacity Indicator score.
-#'   \item \strong{wb_wdi_si_pov_mdim}: The percentage of people who are multidimensionally poor
-#'   \item \strong{wb_wdi_si_pov_mdim_it}: The average percentage of dimensions in which poor people are deprived
-#'   \item \strong{wb_wdi_si_pov_mdim_xq}: Proportion of the child population that is multidimensionally poor adjusted by the intensity of the deprivations
 #'   \item \strong{wb_wwbi_bi_emp_frml_pb_ed_zs}: Public sector employment, as a share of formal employment, by industry: Education
 #'   \item \strong{wb_wwbi_bi_emp_frml_pb_he_zs}: Public sector employment, as a share of formal employment, by industry: Health
 #'   \item \strong{wb_wwbi_bi_emp_frml_pb_zs}: Number of public sector paid employees/ Number of formal employees. Formal employment is defined by having access to at least one of following benefits (contract, health insurance, union membership, or social security)
@@ -619,6 +608,7 @@
 #'   \item \strong{wb_wwbi_bi_wag_prem_ed_gp}: Public sector wage premium, by industry: Education (compared to all private employees)
 #'   \item \strong{wb_wwbi_bi_wag_prem_he_gp}: Public sector wage premium, by industry: Health (compared to all private employees)
 #'   \item \strong{wb_wwbi_bi_wag_prem_pb_gp}: Percentage differences in public sector wages compared to private sector wages (in local currency units) controlling for education, age, gender, and location.
+#'   \item \strong{wb_wwbi_bi_wag_pubs_fm}: Female to male wage ratio in the public sector, based on mean wages.
 #'   \item \strong{wb_wwbi_bi_wag_totl_gd_zs}: General government wave bill in proportion to country GDP (based on PPP; 2009 dollars). The wage bill is defined as the total compensation (in cash or in-kind) payable to a government employee in exchange for work. Wage bill includes wages and salaries, allowances, and social security contributions made on behalf of employees to social insurance schemes.
 #'   \item \strong{wb_wwbi_bi_wag_totl_pb_zs}: The wage bill is defined as the total compensation (in cash or in-kind) payable to a government employee in exchange for work. Wage bill includes wages and salaries, allowances, and social security contributions made on behalf of employees to social insurance schemes.
 #'   \item \strong{bs_bti_q1_2}: To what extent do all relevant groups in society agree about citizenship and accept the nation-state as legitimate?
