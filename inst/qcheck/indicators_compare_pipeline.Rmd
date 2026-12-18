@@ -16,7 +16,7 @@ library(flextable)
 library(DT)
 library(htmltools)
 
-source(here("analysis/indicators_compare_pipeline.R"))
+source(here("etl/indicators_compare_pipeline.R"))
 
 ```
 
