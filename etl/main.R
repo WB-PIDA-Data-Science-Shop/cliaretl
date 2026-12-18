@@ -1,4 +1,9 @@
+# Reference year of the dictionary being produced. Bump this at each yearly
+# update; the scripts derive their input/output file names from it.
+ref_year <- 2026
+
 # run cliaretl pipeline
+source(here::here("etl", "00-update_metadata.R"), local = TRUE)
 source(here::here("etl", "01-extraction.R"), local = TRUE)
 source(here::here("etl", "01.1-extraction_quality_control.R"), local = TRUE)
 source(here::here("etl", "02-compiled_indicators_panel.R"), local = TRUE)
