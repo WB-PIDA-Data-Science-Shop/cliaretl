@@ -1,104 +1,30 @@
-# ========== Import Section
-library(readxl)
+# Pulls every indicator tagged "Data360" in CLIAR_Metadata_Prod_D360.xlsx and
+# saves the country-year panel as `d360_efi_data`. The `efi` in the name is
+# historical: the EFI API was decommissioned and its indicators now come from
+# Data360 as well (see etl/00-update_metadata.R, section 1.3).
+
 library(dplyr)
 library(tidyr)
-library(httr)
-library(jsonlite)
+library(purrr)
 library(stringr)
-library(lubridate)
+library(readxl)
 library(janitor)
 library(here)
 
-# ============= Dummy Inputs for Testing
-start_year <- 1990
-end_year <- 2024
-patch_bool <- 'TRUE'
-patch_bool <- ifelse(patch_bool == 'FALSE', FALSE, TRUE)
-og_file_path <- "/data-raw/cliar/"
+if (!exists("ref_year")) {
+  stop("`ref_year` must be set before sourcing d360_efi_api.R (see _targets.R).", call. = FALSE)
+}
 
-# =================== Data Read
-dbv_df <- read_excel(
+# Stop at the last completed year: some sources (e.g. IMF) publish projections
+# for the current and future years.
+start_year <- 1990
+end_year <- ref_year - 1
+
+metadata <- read_excel(
   here("data-raw", "input", "cliar", "CLIAR_Metadata_Prod_D360.xlsx")
 )
 
-dbvars_dt <- read_excel("data-raw/input/cliar/db_variables.xlsx")
-
-# ======== OBJECT INITIALIZATION
-# Dictionary of country names for conversion later on in the code
-Country_DICT <- c(
-  'DZA' = 'Algeria', 'AFG' = 'Afghanistan', 'ALB' = 'Albania', 'ASM' = 'American Samoa',
-  'AND' = 'Andorra', 'AGO' = 'Angola', 'ATG' = 'Antigua and Barbuda', 'ARG' = 'Argentina',
-  'ARM' = 'Armenia', 'ABW' = 'Aruba', 'AUS' = 'Australia', 'AUT' = 'Austria',
-  'AZE' = 'Azerbaijan', 'BHS' = 'Bahamas', 'BHR' = 'Bahrain', 'BGD' = 'Bangladesh',
-  'BRB' = 'Barbados', 'BLR' = 'Belarus', 'BEL' = 'Belgium', 'BLZ' = 'Belize',
-  'BEN' = 'Benin', 'BMU' = 'Bermuda', 'BTN' = 'Bhutan', 'BOL' = 'Bolivia',
-  'BIH' = 'Bosnia and Herzegovina', 'BWA' = 'Botswana', 'BRA' = 'Brazil',
-  'BRN' = 'Brunei Darussalam', 'BGR' = 'Bulgaria', 'BFA' = 'Burkina Faso',
-  'BDI' = 'Burundi', 'KHM' = 'Cambodia', 'CMR' = 'Cameroon', 'CAN' = 'Canada',
-  'CPV' = 'Cape Verde', 'CYM' = 'Cayman Islands', 'CAF' = 'Central African Republic',
-  'TCD' = 'Chad', 'CHL' = 'Chile', 'CHN' = 'China', 'COL' = 'Colombia', 'COM' = 'Comoros',
-  'COG' = 'Congo', 'COD' = 'Congo, The Democratic Republic of ', 'CRI' = 'Costa Rica',
-  'CIV' = "Cote d'Ivoire", 'HRV' = 'Croatia', 'CUB' = 'Cuba', 'CUW' = 'Curaçao',
-  'CYP' = 'Cyprus', 'CZE' = 'Czechia', 'DNK' = 'Denmark', 'DJI' = 'Djibouti',
-  'DMA' = 'Dominica', 'DOM' = 'Dominican Republic', 'ECU' = 'Ecuador',
-  'EGY' = 'Egypt', 'SLV' = 'El Salvador', 'GNQ' = 'Equatorial Guinea',
-  'ERI' = 'Eritrea', 'EST' = 'Estonia', 'ETH' = 'Ethiopia', 'FRO' = 'Faroe Islands',
-  'FJI' = 'Fiji', 'FIN' = 'Finland', 'FRA' = 'France', 'PYF' = 'French Polynesia',
-  'GAB' = 'Gabon', 'GMB' = 'Gambia', 'GEO' = 'Georgia', 'DEU' = 'Germany',
-  'GHA' = 'Ghana', 'GIB' = 'Gibraltar', 'GRC' = 'Greece', 'GRL' = 'Greenland',
-  'GRD' = 'Grenada', 'GUM' = 'Guam', 'GTM' = 'Guatemala', 'GIN' = 'Guinea',
-  'GNB' = 'Guinea-Bissau', 'GUY' = 'Guyana', 'HTI' = 'Haiti', 'HND' = 'Honduras',
-  'HKG' = 'Hong Kong', 'HUN' = 'Hungary', 'ISL' = 'Iceland', 'IND' = 'India',
-  'IDN' = 'Indonesia', 'IRN' = 'Iran, Islamic Republic of', 'IRQ' = 'Iraq',
-  'IRL' = 'Ireland', 'IMN' = 'Isle of Man', 'ISR' = 'Israel', 'ITA' = 'Italy',
-  'JAM' = 'Jamaica', 'JPN' = 'Japan', 'JOR' = 'Jordan', 'KAZ' = 'Kazakstan',
-  'KEN' = 'Kenya', 'KIR' = 'Kiribati', 'PRK' = "Korea, Democratic People's Republic of",
-  'KOR' = 'Korea, Republic of', 'XKX' = 'Kosovo (temporary code)', 'KWT' = 'Kuwait',
-  'KGZ' = 'Kyrgyzstan', 'LAO' = "Lao, People's Democratic Republic", 'LVA' = 'Latvia',
-  'LBN' = 'Lebanon', 'LSO' = 'Lesotho', 'LBR' = 'Liberia', 'LBY' = 'Libyan Arab Jamahiriya',
-  'LIE' = 'Liechtenstein', 'LTU' = 'Lithuania', 'LUX' = 'Luxembourg',
-  'MAC' = 'Macao', 'MKD' = 'Macedonia, The Former Yugoslav Republic Of', 'MDG' = 'Madagascar',
-  'MWI' = 'Malawi', 'MYS' = 'Malaysia', 'MDV' = 'Maldives', 'MLI' = 'Mali', 'MLT' = 'Malta',
-  'MHL' = 'Marshall Islands', 'MRT' = 'Mauritania', 'MUS' = 'Mauritius', 'MEX' = 'Mexico',
-  'FSM' = 'Micronesia, Federated States of', 'MDA' = 'Moldova, Republic of', 'MCO' = 'Monaco',
-  'MNG' = 'Mongolia', 'MNE' = 'Montenegro', 'MAR' = 'Morocco', 'MOZ' = 'Mozambique',
-  'MMR' = 'Myanmar', 'NAM' = 'Namibia', 'NRU' = 'Nauru', 'NPL' = 'Nepal',
-  'NLD' = 'Netherlands', 'NCL' = 'New Caledonia', 'NZL' = 'New Zealand',
-  'NIC' = 'Nicaragua', 'NER' = 'Niger', 'NGA' = 'Nigeria', 'MNP' = 'Northern Mariana Islands',
-  'NOR' = 'Norway', 'OMN' = 'Oman', 'PAK' = 'Pakistan', 'PLW' = 'Palau',
-  'PSE' = 'Palestinian Territory, Occupied', 'PAN' = 'Panama', 'PNG' = 'Papua New Guinea',
-  'PRY' = 'Paraguay', 'PER' = 'Peru', 'PHL' = 'Philippines', 'POL' = 'Poland',
-  'PRT' = 'Portugal', 'PRI' = 'Puerto Rico', 'QAT' = 'Qatar', 'SRB' = 'Republic of Serbia',
-  'ROU' = 'Romania', 'RUS' = 'Russia Federation', 'RWA' = 'Rwanda',
-  'KNA' = 'Saint Kitts & Nevis', 'LCA' = 'Saint Lucia', 'MAF' = 'Saint Martin',
-  'VCT' = 'Saint Vincent and the Grenadines', 'WSM' = 'Samoa',
-  'SMR' = 'San Marino', 'STP' = 'Sao Tome and Principe',
-  'SAU' = 'Saudi Arabia', 'SEN' = 'Senegal', 'SYC' = 'Seychelles',
-  'SLE' = 'Sierra Leone', 'SGP' = 'Singapore', 'SXM' = 'Sint Maarten', 'SVK' = 'Slovakia',
-  'SVN' = 'Slovenia', 'SLB' = 'Solomon Islands', 'SOM' = 'Somalia', 'ZAF' = 'South Africa',
-  'SSD' = 'South Sudan', 'ESP' = 'Spain', 'LKA' = 'Sri Lanka', 'SDN' = 'Sudan',
-  'SUR' = 'Suriname', 'SWZ' = 'Swaziland', 'SWE' = 'Sweden', 'CHE' = 'Switzerland',
-  'SYR' = 'Syrian Arab Republic', 'TWN' = 'Taiwan, Province of China',
-  'TJK' = 'Tajikistan', 'TZA' = 'Tanzania, United Republic of',
-  'THA' = 'Thailand', 'TLS' = 'Timor-Leste', 'TGO' = 'Togo', 'TON' = 'Tonga',
-  'TTO' = 'Trinidad and Tobago', 'TUN' = 'Tunisia', 'TUR' = 'Turkey',
-  'TKM' = 'Turkmenistan', 'TCA' = 'Turks and Caicos Islands', 'TUV' = 'Tuvalu',
-  'UGA' = 'Uganda', 'UKR' = 'Ukraine', 'ARE' = 'United Arab Emirates',
-  'GBR' = 'United Kingdom', 'USA' = 'United States', 'URY' = 'Uruguay',
-  'UZB' = 'Uzbekistan', 'VUT' = 'Vanuatu', 'VEN' = 'Venezuela', 'VNM' = 'Vietnam',
-  'VGB' = 'Virgin Islands, British', 'VIR' = 'Virgin Islands, U.S.',
-  'YEM' = 'Yemen', 'ZMB' = 'Zambia', 'ZWE' = 'Zimbabwe'
-)
-
-# =====================================
-# Create the Source List for The API calls
-d360_SOURCE_DICT <- list()
-
-# The EFI API was decommissioned, so metadata rows tagged "EFI" are now pulled
-# from Data360. These EFI datasets have no Data360 counterpart under the same
-# indicator IDs and are skipped:
-# - WB.gti (GTMI vintages before 2022) is not published in Data360
-retired_efi_datasets <- c("WB.gti")
+# Indicators with no Data360 series under their metadata ID ----------------
 
 # Data360 publishes IMF COFOG expenditure as IMF_GFS_COFOG, keyed by COFOG
 # function code, sector and unit. It covers general government (S13) from 2017
@@ -162,7 +88,7 @@ cofog_breakdowns <- tibble::tribble(
 # Data360 serves WWBI as one indicator split by dimensions (sex, industry,
 # education, occupation), where EFI had one indicator per split. Each former
 # EFI indicator is recovered by filtering the matching dimension values; without
-# the filter, the later distinct() would silently keep an arbitrary split.
+# the filter, an arbitrary split would be kept.
 # Dimension codes: _T = total, _Z = not applicable, INED/INHE/INPA = education/
 # health/public administration industry, OCSN = senior officials,
 # ISCED11_5T8 = tertiary education. The public female-to-male wage ratio
@@ -201,108 +127,104 @@ wwbi_breakdowns <- tibble::tribble(
   "WB_WWBI_BI_WAG_TOTL_PB_ZS",    "WB_WWBI_BI_WAG_TOTL_PB_ZS", "_T", "_Z",           "_Z"
 )
 
-# Data360 does not publish these under the metadata IDs, but they are already
-# built elsewhere: SPI in spi.R (SPI_DIM4_1_INDEX, SPI_DIM5_2_INDEX), WBL in
-# wbl.R (WBL bulk files), and the LPI customs score by the WDI pull at the end
-# of this script.
+# Data360 dropped the LPI database; WDI republishes the customs score.
+lpi_variable <- "WB_LPI_LP_LPI_CUST_XQ"
+lpi_wdi_indicator <- "WB_WDI_LP_LPI_CUST_XQ"
+
+# Built in their own scripts from other sources: SPI in spi.R, WBL in wbl.R.
 sourced_elsewhere <- c(
   "WB.SPI.DIM4.1.CEN.INDEX",
   "WB.SPI.DIM4.1.SVY.INDEX",
   "WB.SPI.DIM5.2.INDEX",
-  "WB.WBL.SG.LAW.INDX",
-  "WB.LPI.LP.LPI.CUST.XQ"
+  "WB.WBL.SG.LAW.INDX"
 )
 
-pullable_rows <- dbv_df |>
+# Requests -------------------------------------------------------------------
+
+indicators <- metadata |>
   filter(
+    Process == "Data360",
     !is.na(Indicator_ID),
-    Process %in% c("Data360", "EFI"),
     !Indicator_ID %in% sourced_elsewhere
   ) |>
+  select(Indicator_ID) |>
   mutate(
-    dataset_key = vapply(as.character(Indicator_ID), extract_dataset_id, character(1)),
-    variable = gsub("[.-]", "_", Indicator_ID)
+    dataset = map_chr(Indicator_ID, extract_dataset_id),
+    variable = str_replace_all(Indicator_ID, "[.-]", "_")
   )
 
-# WWBI indicators without a breakdown rule are skipped rather than pulled with
-# an arbitrary split.
-skipped_indicators <- pullable_rows |>
+# Pulling a WWBI or COFOG indicator without a breakdown rule would keep an
+# arbitrary split, so it is skipped instead.
+unmapped_indicators <- indicators |>
   filter(
-    dataset_key %in% retired_efi_datasets |
-      (dataset_key == "WB.WWBI" & !variable %in% wwbi_breakdowns[["variable"]]) |
-      (dataset_key == "IMF.GFSCOFOG" & !variable %in% cofog_breakdowns[["variable"]])
+    (dataset == "WB.WWBI" & !variable %in% wwbi_breakdowns[["variable"]]) |
+      (dataset == "IMF.GFSCOFOG" & !variable %in% cofog_breakdowns[["variable"]])
   ) |>
   pull(Indicator_ID)
 
-expected_variables <- character()
+indicators <- indicators |>
+  filter(!Indicator_ID %in% unmapped_indicators)
 
-for (row_index in seq_len(nrow(pullable_rows))) {
-  current_row <- pullable_rows[row_index, ]
-  dataset_key <- current_row[["dataset_key"]]
-  indicator_id <- current_row[["Indicator_ID"]]
+# Data360 IDs are the metadata IDs with dots and hyphens as underscores
+# (e.g. WB.GTMI.I-12 -> WB_GTMI_I_12), except for the remapped indicators.
+requests <- indicators |>
+  left_join(
+    select(wwbi_breakdowns, variable, wwbi_indicator = indicator),
+    by = "variable"
+  ) |>
+  left_join(
+    select(cofog_breakdowns, variable, cofog_indicator = indicator),
+    by = "variable"
+  ) |>
+  mutate(
+    database_id = case_when(
+      dataset == "IMF.GFSCOFOG" ~ "IMF_GFS_COFOG",
+      variable == lpi_variable ~ "WB_WDI",
+      .default = str_replace_all(dataset, fixed("."), "_")
+    ),
+    indicator = case_when(
+      variable == lpi_variable ~ lpi_wdi_indicator,
+      .default = coalesce(wwbi_indicator, cofog_indicator, variable)
+    )
+  ) |>
+  distinct(database_id, indicator)
 
-  if (indicator_id %in% skipped_indicators || is.na(dataset_key) || dataset_key == "nan") {
-    next
-  }
+# API pull -------------------------------------------------------------------
 
-  expected_variables <- c(expected_variables, current_row[["variable"]])
+fetch_database <- function(database_id, indicators) {
+  # Filtering years on the server skips pages that would be dropped anyway
+  # (WDI goes back to 1960, IMF series include projections).
+  extra_query <- c(
+    list(timePeriodFrom = start_year, timePeriodTo = end_year),
+    if (database_id == "IMF_GFS_COFOG") list(SECTOR = cofog_sector)
+  )
 
-  # Data360 spells hyphens as underscores (e.g. GTMI I-12)
-  request_id <- gsub("-", ".", indicator_id)
-
-  if (dataset_key == "WB.WWBI") {
-    request_id <- wwbi_breakdowns[["indicator"]][wwbi_breakdowns[["variable"]] == current_row[["variable"]]]
-  }
-
-  if (dataset_key == "IMF.GFSCOFOG") {
-    request_id <- cofog_breakdowns[["indicator"]][cofog_breakdowns[["variable"]] == current_row[["variable"]]]
-    # Data360 spells the database IMF_GFS_COFOG; the dots become underscores below
-    dataset_key <- "IMF.GFS.COFOG"
-  }
-
-  if (!request_id %in% d360_SOURCE_DICT[[dataset_key]]) {
-    d360_SOURCE_DICT[[dataset_key]] <- append(d360_SOURCE_DICT[[dataset_key]], request_id)
-  }
+  extract_data_from_api(
+    dataset_id = database_id,
+    indicator_ids = indicators,
+    extra_query = extra_query,
+    batch_size = indicators_per_request
+  )[[2]]
 }
 
-# ------------------ Initialize Variables ------------------
+# The API slows down sharply on deep pages of a query with many indicators:
+# batching every indicator of a database took 17 minutes, one request per
+# indicator about 3 (batches of 5 were no faster).
+indicators_per_request <- 1
 
-year_range <- start_year:end_year
+requests_by_database <- requests |>
+  summarise(indicators = list(indicator), .by = database_id)
 
-# ------------------ Convert Dictionary to Data Frame ------------------
+d360_raw <- map2(
+  requests_by_database[["database_id"]],
+  requests_by_database[["indicators"]],
+  fetch_database
+) |>
+  list_rbind()
 
-Indicator_Dict <- lapply(d360_SOURCE_DICT, function(vals) gsub("\\.", "_", vals))
-names(Indicator_Dict) <- gsub("\\.", "_", names(d360_SOURCE_DICT))
+# Map Data360 series back to metadata variables ------------------------------
 
-df_d360 <- tibble::tibble(
-  DATABASE_ID = rep(names(Indicator_Dict), lengths(Indicator_Dict)),
-  INDICATOR = unlist(Indicator_Dict)
-) %>% mutate(Status = 0)
-
-# ------------------ D360 API Pull ------------------
-
-d360_full_data <- data.frame()
-
-for (row_index in seq_len(nrow(df_d360))) {
-  current_dataset <- df_d360$DATABASE_ID[row_index]
-  current_indicators <- df_d360$INDICATOR[row_index]
-
-  extra_query <- if (current_dataset == "IMF_GFS_COFOG") list(SECTOR = cofog_sector)
-
-  result <- extract_data_from_api(current_dataset, current_indicators, 'd360', extra_query = extra_query)
-
-  if (result[[1]] == 'ERROR') {
-    next
-  } else {
-    api_pull <- result[[2]]
-    d360_full_data <- bind_rows(d360_full_data, api_pull)
-    df_d360$Status[row_index] <- 1
-  }
-}
-
-d360_full_data <- distinct(d360_full_data)
-
-wwbi_data <- d360_full_data |>
+wwbi_data <- d360_raw |>
   filter(DATABASE_ID == "WB_WWBI") |>
   inner_join(
     wwbi_breakdowns,
@@ -312,156 +234,89 @@ wwbi_data <- d360_full_data |>
       "COMP_BREAKDOWN_1" = "breakdown_1",
       "COMP_BREAKDOWN_2" = "breakdown_2"
     )
-  ) |>
-  mutate(INDICATOR = variable) |>
-  select(-variable)
+  )
 
-cofog_data <- d360_full_data |>
+cofog_data <- d360_raw |>
   filter(DATABASE_ID == "IMF_GFS_COFOG") |>
   inner_join(
     cofog_breakdowns,
     by = c("INDICATOR" = "indicator", "UNIT_MEASURE" = "unit")
-  ) |>
-  mutate(INDICATOR = variable) |>
-  select(-variable)
+  )
 
-d360_full_data <- d360_full_data |>
+other_data <- d360_raw |>
   filter(!DATABASE_ID %in% c("WB_WWBI", "IMF_GFS_COFOG")) |>
-  bind_rows(wwbi_data, cofog_data)
+  mutate(
+    variable = if_else(INDICATOR == lpi_wdi_indicator, lpi_variable, INDICATOR)
+  )
 
-# A request can succeed (HTTP 200) and still return zero rows when an indicator
-# ID is stale, so check what actually came back and not just the status codes.
-missing_indicators <- setdiff(expected_variables, unique(d360_full_data[["INDICATOR"]]))
+d360_long <- bind_rows(other_data, wwbi_data, cofog_data) |>
+  filter(REF_AREA != "AGGREGATE") |>
+  transmute(
+    country_code = REF_AREA,
+    year = as.integer(TIME_PERIOD),
+    variable,
+    value = as.numeric(OBS_VALUE)
+  ) |>
+  filter(between(year, start_year, end_year)) |>
+  distinct()
 
-if (length(missing_indicators) > 0) {
-  warning(
-    length(missing_indicators), " requested indicator(s) returned no data:\n",
-    paste0("  - ", missing_indicators, collapse = "\n"),
+# Two values for the same series, country and year would mean a breakdown is
+# missing from the rules above; failing beats keeping whichever row the API
+# happened to return first.
+conflicting_keys <- d360_long |>
+  count(country_code, year, variable) |>
+  filter(n > 1)
+
+if (nrow(conflicting_keys) > 0) {
+  stop(
+    "Data360 returned conflicting values for ",
+    n_distinct(conflicting_keys[["variable"]]), " indicator(s): ",
+    paste(unique(conflicting_keys[["variable"]]), collapse = ", "),
     call. = FALSE
   )
 }
 
-if (length(skipped_indicators) > 0) {
+# A request can succeed (HTTP 200) and still return zero rows when an
+# indicator ID is stale, so check what actually came back.
+missing_variables <- setdiff(indicators[["variable"]], d360_long[["variable"]])
+
+if (length(missing_variables) > 0) {
   warning(
-    length(skipped_indicators), " metadata indicator(s) were skipped (no Data360 equivalent):\n",
-    paste0("  - ", skipped_indicators, collapse = "\n"),
+    length(missing_variables), " requested indicator(s) returned no data:\n",
+    paste0("  - ", missing_variables, collapse = "\n"),
     call. = FALSE
   )
 }
 
-d360_data <- d360_full_data %>%
-  select(INDICATOR, REF_AREA, TIME_PERIOD, OBS_VALUE) %>%
-  rename(ISO3 = REF_AREA, Year = TIME_PERIOD)%>%
-  distinct(INDICATOR, ISO3, Year, .keep_all = TRUE)
+if (length(unmapped_indicators) > 0) {
+  warning(
+    length(unmapped_indicators), " WWBI/COFOG indicator(s) were skipped ",
+    "because they have no breakdown rule:\n",
+    paste0("  - ", unmapped_indicators, collapse = "\n"),
+    call. = FALSE
+  )
+}
 
-d360_wide_df <- d360_data %>%
-  pivot_wider(names_from = INDICATOR, values_from = OBS_VALUE)
+# Wide panel and derived indicators -----------------------------------------
 
-d360_wide_df$Year <- as.integer(d360_wide_df$Year)
-
-d360_efi_data <- d360_wide_df %>%
-  filter(Year >= start_year & Year <= end_year) %>%
-  filter(ISO3 != "AGGREGATE")
-
-d360_efi_data_pre_clean <- d360_efi_data %>%
-  mutate(across(
-    .cols = where(is.character) & !c("ISO3", "Year"),
-    .fns = ~ as.numeric(.)
-  ))
-
-
-#### prepare the data to match db_variables specifications
-d360_efi_data_clean <-
-d360_efi_data_pre_clean |>
+# PFM MIS index: count of GTMI systems in place, rescaled to 0-1.
+# I-5 FMIS, I-6 TSA, I-7 tax MIS, I-8 customs, I-13 debt management,
+# I-14 public investment management.
+# TODO: I-12 (e-procurement) has been left out since commit c3e2543 without a
+# recorded reason; confirm whether that is intended.
+d360_efi_data <- d360_long |>
+  pivot_wider(names_from = variable, values_from = value) |>
   clean_names() |>
-  # fix enterprise surveys variable name
-  rename_with(
-    \(x) str_replace(x, "wb_survey", "wb_es_ic_frm"),
-    .cols = starts_with("wb_survey")
-  ) |>
-  # create PFM MIS indicator by summing over the following and rescaling:
-  # GTMI_I-12       Is there an e-Procurement System in place? (foreign and domestic debt)
-  # GTMI_I-13       Is there a Debt Management System (DMS) in place? (foreign and domestic debt)
-  # GTMI_I-14       Is there a Public Investment Management System (PIMS) in place?
-  # GTMI_I-8        Is there a Customs System in place?
-  # GTMI_I-7        Is there a Tax Management Information System in place?
-  # GTMI_I-6        Is there a TSA supported by FMIS to automate payments and bank reconciliation?
-  # GTMI_I-5        Is there an operational FMIS in place to support core PFM functions?
-  rowwise() |>
   mutate(
-    wb_gtmi_pfm_mis = sum(
-      # wb_gtmi_i_12,
-      wb_gtmi_i_13,
-      wb_gtmi_i_14,
-      wb_gtmi_i_8,
-      wb_gtmi_i_7,
-      wb_gtmi_i_6,
-      wb_gtmi_i_5
+    wb_gtmi_pfm_mis = scale_values(
+      wb_gtmi_i_5 + wb_gtmi_i_6 + wb_gtmi_i_7 + wb_gtmi_i_8 +
+        wb_gtmi_i_13 + wb_gtmi_i_14
     )
   ) |>
-  ungroup() |>
-  mutate(
-    wb_gtmi_pfm_mis = scale_values(wb_gtmi_pfm_mis)
-  ) |>
-  # edit WJP indicators to: (1) use 2018 data for 2017 in WJP and drop data if year < 2015
-  arrange(
-    iso3, year
-  ) |>
-  mutate(
-    across(
-      starts_with("wjp_rol"),
-      ~ case_when(
-        year == 2017 ~ lead(.), # use 2018 data for 2017
-        year < 2015 ~ NA, # drop data if year < 2015
-        T ~ .
-      )
-    )
-  ) |>
-  select(
-    country_code = iso3,
-    year,
-    everything()
+  arrange(country_code, year) |>
+  add_plmetadata(
+    source = "World Bank Data360 API",
+    other_info = "Data360 indicators from CLIAR_Metadata_Prod_D360.xlsx, including those formerly pulled from the EFI API"
   )
 
-d360_efi_data <- d360_efi_data_clean 
-
-# |>
-#   # Generate an average index of the census and survey indexes
-#   mutate(
-#     wb_spi_census_and_survey_index = rowMeans(
-#       cbind(wb_spi_dim4_1_cen_index, wb_spi_dim4_1_svy_index),
-#       na.rm = TRUE
-#     )
-#   ) |>
-#   select(-wb_spi_dim4_1_cen_index, -wb_spi_dim4_1_svy_index
-#   ) |>
-#   rename(
-#     wb_spi_std_and_methods = wb_spi_dim5_2_index
-#   )
-
-### include a couple more indicators
-wdi_dt <- get_data360_api(dataset_id = "WB_WDI", indicator_id = c("WB_WDI_LP_LPI_CUST_XQ"))
-# spi_dt <- get_data360_api(dataset_id = "WB_SPI", indicator_id = c("SPI_DIM4_1_INDEX", "SPI_DIM5_2_INDEX"))
-# wbl_dt <- get_data360_api(dataset_id = "WB_WBL", indicator_id = "GD_WBL_OVL")
-wdi_dt <- 
-  wdi_dt |>
-  mutate(year = as.numeric(as.integer(year)),
-         wb_wdi_lp_lpi_cust_xq = as.numeric(wb_wdi_lp_lpi_cust_xq))
-
-d360_efi_data <- 
-  d360_efi_data |>
-  full_join(wdi_dt, by = c("country_code", "year"))
-### quickly add pipeline metadata to the d360_efi_data
-d360_efi_data <-
-  d360_efi_data |>
-  add_plmetadata(source = "World Bank & EFI Data 360 API",
-                 other_info = "Data collected for EFI and Data 360 indicators")
-
-d360_efi_data <- 
-  d360_efi_data |>
-  rename(wb_lpi_lp_lpi_cust_xq = "wb_wdi_lp_lpi_cust_xq")
-
-
-### write package data for lazy loading
 usethis::use_data(d360_efi_data, overwrite = TRUE)
-

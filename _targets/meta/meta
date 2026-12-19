@@ -1,22 +1,8 @@
 name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iteration|parent|children|seconds|warnings|error
 db_variables_2025_file|stem|124b273e83a9ffef|bba77e3e70f295a3|2c530c1562a7fbd1|-1462007767|data-raw/input/cliar/db_variables/db_variables_2025.rds|t20734.7018455529s|s321902b|321902|file|local|vector|||0||
-pmr|stem|b51e9d6fb84663e5|90049792989db2a0|99ad368b06f235ae|-1016253770||t20739.70124021s|s3508b|3508|rds|local|vector|||2.11||
-romelli|stem|050d786ef48abb3d|97cc881cfedebccd|b6d74706620bd0a9|-1234079216||t20739.6104269074s|s4536b|4536|rds|local|vector|||1.6||
-gfdb|stem|d44e20013b08a4df|3e4b37ea8cb4f8ac|756b6554faa7275b|-638973361||t20739.7012735363s|s53723b|53723|rds|local|vector|||2.09||
-budget_execution|stem|7abfc1d7fbf96fe8|a705ede0cbff450d|c3f80f8d2e4d0b01|-92343304||t20739.6104625633s|s15223b|15223|rds|local|vector|||1.41||
-country_list_env|stem|5eb3b5966c2acce1|0fb78d0d03895c64|0b5d922bd49599ae|887223380||t20739.7013256221s|s14983b|14983|rds|local|vector|||4.47||
-d360_efi_data|stem|ed4518c69a49380f|7785ade5348b6c87|fa8ba1c4f0ac4bdf|838666272||t20739.7026835674s|s1059008b|1059008|rds|local|vector|||117.18||
-fcv|stem|fe7e0cb5a25879fd|db226c99e1b53b15|3a88dca8b10f5990|-982359318||t20739.7026949939s|s899b|899|rds|local|vector|||0.19||
-wb_country_list|stem|e1671f2d8cafc87c|03f6ba9b26cec456|33a5b4f40157c3bc|-466913225||t20739.7026953011s|s4702b|4702|rds|local|vector|||0||
-wb_income_and_region|stem|7293f2fce5f104de|eb88ce9e37591597|33a5b4f40157c3bc|1150887047||t20739.7026955736s|s3782b|3782|rds|local|vector|||0||
-wb_country_groups|stem|2519a0ac387cb28c|d30ae2139cfc2540|33a5b4f40157c3bc|-248174530||t20739.7026958461s|s522b|522|rds|local|vector|||0||
 labor_income|stem|7aaaa89a2365586e|875827ca809a1633|271f1190843a0fd7|983350492||t20739.7031923977s|s16597b|16597|rds|local|vector|||42.87|There were 2 warnings in `transmute()`. The first warning was: ℹ In argument: `country_code = countrycode(ref_area.label, origin =   'country.name', dest = 'wb')`. Caused by warning: ! Some values were not matched unambiguously: Africa, Africa: Low income, Africa: Lower-middle income, Africa: Upper-middle income, Americas, Americas: High income, Americas: Lower-middle income, Americas: Upper-middle income, APEC, Arab League, Arab States, Arab States: High income, Arab States: Low income, Arab States: Lower-middle income, ASEAN, Asia and the Pacific, Asia and the Pacific: High income, Asia and the Pacific: Low income, Asia and the Pacific: Lower-middle income, Asia and the Pacific: Upper-middle income, BRICS, Caribbean, CARICOM, Central Africa, Central America, Central and Western Asia, Central and Western Asia: High income, Central and Western Asia: Lower-middle income, Central and Western Asia: Upper-middle income, Central Asia, Eastern Africa, Eastern Asia, Eastern Asia: High income, Eastern Asia: Upper-middle income, Eastern Europe, Eastern Europe: High income, Eastern Europe: Upper-middle income, Europe and Central Asia, Europe and Central Asia: High income, Europe and Central Asia: Lower-middle income, Europe and Central Asia: Upper-middle income, European Union 27, European Union 28, G20, G7, Latin America and the Caribbean, Latin America and the Caribbean: High income, Latin America and the Caribbean: Lower-middle income, Latin America and the Caribbean: Upper-middle income, MENA, Northern Africa, Northern Africa: Lower-middle income, Northern Africa: Upper-middle income, Northern America, Northern America: High income, Northern Europe, Northern, Southern and Western Europe, Northern, Southern and Western Europe: High income, Northern, Southern and Western Europe: Upper-middle income, Pacific Islands, South-Eastern Asia, South-Eastern Asia and the Pacific, South-Eastern Asia and the Pacific: High income, South-Eastern Asia and the Pacific: Lower-middle income, South-Eastern Asia and the Pacific: Upper-midd|
-sgi|stem|31b9b9e7848778fe|c597191fafce1a08|06f49ddfd8e331f5|41194061||t20739.7031964263s|s1222b|1222|rds|local|vector|||0.32||
 press_freedom|stem|a88a5c486950ba11|e34001e6747fd64d|51940f4a677b74a5|-1141498670||t20739.7032771647s|s17790b|17790|rds|local|vector|||6.95||
 epl|stem|35007c4068ba22ec|a6061079e0d76399|f9e9d4d51c1b7d22|752882032||t20739.7032872532s|s1879b|1879|rds|local|vector|||0.85||
-aspire|stem|79335783dc141c21|e22b2b70f37cc03d|98295e15be69b463|-1275481228||t20739.7035186126s|s10233b|10233|rds|local|vector|||19.95||
-debt_transparency|stem|6ead572abd3cbd05|82a65225bbd4a054|d2fd632b8e865139|855679346||t20739.7035284091s|s1981b|1981|rds|local|vector|||0.82||
-fraser|stem|c9c3464a3654137d|7fd9409d42e80714|f8fcbc64ea1a0438|22977177||t20739.7035355931s|s36377b|36377|rds|local|vector|||0.59||
 heritage|stem|33afdce8f8e4672a|9a9827aad4ba20d4|3dd5c242cefafbb6|178346650||t20739.7035474523s|s11887b|11887|rds|local|vector|||1||
 pefa_assessments|stem|fbaeeba96eaa9d20|c01c4f0dd9b3dcc9|fc1c537c143b2ecb|1654911983||t20739.7035560857s|s3037b|3037|rds|local|vector|||0.72||
 vdem_data|stem|553e3c671d76d607|e824171933b36fe5|1bc56b3f4c2281d1|-793755873||t20739.7036194763s|s266082b|266082|rds|local|vector|||5.4||
@@ -26,7 +12,6 @@ wb_enterprise|stem|edfc3d12dedf80f7|beb4222ed82e1f92|dbba6913f3c99ced|1746883969
 freedom_house|stem|5f87c3e2e9971558|bc0331b7a0ec2225|7bd115f87f8699d3|-935542339||t20739.7049629112s|s3508b|3508|rds|local|vector|||2.3||
 spi|stem|8d0ca470447ab0aa|a14bb78e3f87a688|0821f8de30c27468|-1890243155||t20739.705386106s|s8667b|8667|rds|local|vector|||36.55||
 extraction_qc|stem|935aa98753dc9a1a|edd3aa7fe5796f30|72e42001b6af9a37|-1319848527||t20739.7064086492s|s48b|48|rds|local|vector|||88.15||
-bready|stem|8c8b0c107affc443|abdcfe638516df69|8eacef23f537ec76|-1645194804||t20746.5975395385s|s4014b|4014|rds|local|vector|||0.66||
 scorecard|stem|9e58bdc3b29aeb1d|24ebd6c835dacb55|b27deb5eedfae5e5|680653621||t20746.5977707044s|s4777b|4777|rds|local|vector|||19.93||
 wbl_data|stem|e00831af2e293ab1|f9bca1b4c906e4c5|e31d3d06c8b3f71a|537507301||t20746.59787509s|s11787b|11787|rds|local|vector|||8.97||
 ctf_static|stem|daceccd39ddc68fa|5859f1022ab569a3|4bc3f73f80f1bc5f|-276448208||t20746.5988560507s|s126357b|126357|rds|local|vector|||0||
@@ -44,8 +29,6 @@ ctf_qc_env|stem|07bdef5e90873621|fc304e2cb7de9d58|528e4912130a123a|-1920146711||
 closeness_to_frontier_static|stem|847c401b52951098|41508682ae0861eb|1e79d74280bf5996|-325663715||t20776.8078234599s|s127099b|127099|rds|local|vector|||0||
 closeness_to_frontier_dynamic|stem|3effb453f3d93925|6f34c8836a7cb2ce|1e79d74280bf5996|-1546947933||t20776.807826458s|s698391b|698391|rds|local|vector|||0||
 indicators_map|stem|2fa2ce9699fd5bda|c06a5d348bd1dc84|c90ff4d79407518b|-654970461|C:/Users/wb559885/github/cliaretl/inst/extdata/indicators_map.rds|t20776.822589561s|s2787806b|2787806|file|local|vector|||129.42||
-ref_year|object|be7158fb2a3aa7d6
-credit_rating_script|stem|6334acaf7512ed4e|2156220089b246ad|2c530c1562a7fbd1|-734427878|data-raw/source/credit_rating.R|t20734.5631867176s|s748b|748|file|local|vector|||0||
 vdem_script|stem|518b4963d67dbee7|f9b5886bc9af1641|2c530c1562a7fbd1|1931055078|data-raw/source/vdem.R|t20805.7959308275s|s2638b|2638|file|local|vector|||33.57||
 scorecard_vars_file|stem|a371f09132bc239e|67b0fd0dfaf9d01d|2c530c1562a7fbd1|-1894832833|data-raw/input/csc/csc_variables.xlsx|t20655.5501383526s|s12703b|12703|file|local|vector|||0||
 sgi_script|stem|0a43c758b4181b1b|1661ca5db219337d|2c530c1562a7fbd1|1264924307|data-raw/source/sgi.R|t20734.5631875662s|s2720b|2720|file|local|vector|||33.47||
@@ -93,4 +76,22 @@ epl_script|stem|3fed0c38c4ff21de|d51eb92ded872747|2c530c1562a7fbd1|1304104021|da
 gfdb_script|stem|e817a944dd2b65d1|8b36e78c60da9106|2c530c1562a7fbd1|-1857125650|data-raw/source/gfdb.R|t20734.5631871114s|s1909b|1909|file|local|vector|||0||
 aspire_script|stem|e98cf65f3f7fc59f|9214369bb2faa449|2c530c1562a7fbd1|-1771038552|data-raw/source/aspire.R|t20734.5631865733s|s7860b|7860|file|local|vector|||0||
 gsod_script|stem|a02ec14576a4333d|12bc4c7f0146dcd9|2c530c1562a7fbd1|-1948623813|data-raw/source/gsod.R|t20798.6238642865s|s2208b|2208|file|local|vector|||0||
-credit_rating|stem|3965222f45f165c2|520de66a6d39fed3|619e7754265297c9|-770936228||t20739.7026923924s||1436|rds|local|vector|||1.31||Can't rename columns that don't exist. ✖ Column `wef_ttdi_indccreditrate` doesn't exist.
+ref_year|object|be7158fb2a3aa7d6
+credit_rating_script|stem|0539727e7e6414fe|2156220089b246ad|2c530c1562a7fbd1|-734427878|data-raw/source/credit_rating.R|t20806.6285196873s|s735b|735|file|local|vector|||24.31||
+credit_rating|stem|fe5a3c12721e5054|520de66a6d39fed3|708ad541f33d464b|-770936228||t20806.6297745141s|s1308b|1308|rds|local|vector|||1.42||
+country_list_env|stem|ea8d84145f0d48db|0fb78d0d03895c64|c81b0d8dfa63d1d2|887223380||t20806.6298413474s|s15944b|15944|rds|local|vector|||5.62||
+db_variables_updated_file|stem|d73e61e2fec088c2|a279b97b0c9fe013|7a6afe3e6e2db720|1576923689|C:/Users/wb438023/github/cliaretl/data-raw/output/db_variables_2026_updated.rds|t20806.6299171976s|s321062b|321062|file|local|vector|||6.49||
+fcv|stem|5232a6fbc8d62991|db226c99e1b53b15|3a88dca8b10f5990|-982359318||t20806.6299213914s|s895b|895|rds|local|vector|||0.27||
+pmr|stem|9028e8edace2a225|90049792989db2a0|99ad368b06f235ae|-1016253770||t20806.629982981s|s3509b|3509|rds|local|vector|||5.22||
+d360_efi_data|stem|a6d4300cebae3b97|7785ade5348b6c87|49b722500fbe4332|838666272||t20806.6326875256s|s1242951b|1242951|rds|local|vector|||233.38||
+bready|stem|2347eebe1df27204|abdcfe638516df69|8eacef23f537ec76|-1645194804||t20806.6327003585s|s4014b|4014|rds|local|vector|||1.02||
+budget_execution|stem|7abfc1d7fbf96fe8|a705ede0cbff450d|c3f80f8d2e4d0b01|-92343304||t20734.6210741939s|s15223b|15223|rds|local|vector|||1.41||
+romelli|stem|050d786ef48abb3d|97cc881cfedebccd|b6d74706620bd0a9|-1234079216||t20734.6209841254s|s4536b|4536|rds|local|vector|||1.6||
+gfdb|stem|66012b062ff5f4dd|3e4b37ea8cb4f8ac|756b6554faa7275b|-638973361||t20806.632740063s|s53723b|53723|rds|local|vector|||3.3||
+wb_country_list|stem|62d61d95ed9d5604|03f6ba9b26cec456|3cbdb501a01c4494|-466913225||t20806.6327410527s|s4948b|4948|rds|local|vector|||0||
+wb_income_and_region|stem|53ec3aa10bb668ee|eb88ce9e37591597|3cbdb501a01c4494|1150887047||t20806.6327416976s|s3769b|3769|rds|local|vector|||0||
+wb_country_groups|stem|ec000f372cd18b01|d30ae2139cfc2540|3cbdb501a01c4494|-248174530||t20806.6327423956s|s619b|619|rds|local|vector|||0||
+sgi|stem|ca43f142051fddd4|c597191fafce1a08|d2bdc9929ac13654|41194061||t20806.6327489126s|s1223b|1223|rds|local|vector|||0.47||
+fraser|stem|61e0b84f7eb323b0|7fd9409d42e80714|8251f87c31c3dc9c|22977177||t20806.6327680902s|s36377b|36377|rds|local|vector|||1.58||
+aspire|stem|215a5d2640cfa060|e22b2b70f37cc03d|90e7a341fe02938f|-1275481228||t20806.6332635915s|s10233b|10233|rds|local|vector|||42.72||
+debt_transparency|stem|6ead572abd3cbd05|82a65225bbd4a054|2db4e05dbe3006f1|855679346||t20739.7035284091s||1981|rds|local|vector|||3.51||C:/Users/wb438023/github/cliaretl/data-raw/input/debt_transparency/wide_debt_report_data_2025.csv does not exist.

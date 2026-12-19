@@ -176,7 +176,7 @@ list(
   tar_target(d360_efi_api_script, "data-raw/source/d360_efi_api.R", format = "file"),
   tar_target(d360_efi_data, {
     d360_metadata_file
-    source_script_env(d360_efi_api_script)$d360_efi_data
+    source_script_env(d360_efi_api_script, ref_year = ref_year)$d360_efi_data
   }),
 
   # ==========================================================================
