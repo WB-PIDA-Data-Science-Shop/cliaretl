@@ -4,7 +4,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^data-raw$
-^analysis$
+^etl$
 ^LICENSE\.md$
 ^\.github$
 ^README\.Rmd$

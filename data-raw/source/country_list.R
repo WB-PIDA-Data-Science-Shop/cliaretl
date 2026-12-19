@@ -133,13 +133,14 @@ fcv <- fcv_input |>
   mutate(
     country_code = countrycode(country_name, origin = "country.name", dest = "wb")
   ) |>
+  select(-country_name) |>
   left_join(
-    wb_country_income_and_region |> select(country_code, wb_country_name = country_name),
+    wb_country_income_and_region |> select(country_code, country_name),
     by = "country_code"
   ) |>
   transmute(
     country_code,
-    country_name = coalesce(wb_country_name, country_name),
+    country_name,
     group,
     group_code
   )

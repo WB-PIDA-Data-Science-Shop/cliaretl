@@ -5,10 +5,11 @@
 \alias{wbl_data}
 \title{World Bank Women, Business and the Law (WBL) Dataset}
 \format{
-A tibble with 7030 rows and 5 variables:
+A tibble with 7030 rows and 6 variables:
 \describe{
   \item{country_code}{Character. World Bank 3-letter country codes.}
   \item{year}{Numeric. Year of observation.}
+  \item{wb_wbl_sg_law_indx}{Numeric. Overall WBL index score.}
   \item{wb_wbl_entrepreneurship}{Numeric. WBL Entrepreneurship sub-index score.}
   \item{wb_wbl_social}{Numeric. WBL Social Protection sub-index score.}
   \item{wb_wbl_labor}{Numeric. WBL Labor market participation sub-index score.}

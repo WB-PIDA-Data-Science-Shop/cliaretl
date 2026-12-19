@@ -8,7 +8,7 @@
 #' Runs an R script with [source()], evaluating it in a fresh environment
 #' (child of the global environment) that is pre-populated with any objects
 #' passed via `...`. This is the mechanism the `targets` pipeline (`_targets.R`)
-#' uses to run the scripts in `data-raw/source/` and `analysis/` as targets:
+#' uses to run the scripts in `data-raw/source/` and `etl/` as targets:
 #' each script stays the single, actual implementation (nothing is duplicated
 #' into package functions), and `...` is how upstream target values the
 #' script reads as bare globals (e.g. `wb_country_list`) get supplied.

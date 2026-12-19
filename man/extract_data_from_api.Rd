@@ -4,7 +4,13 @@
 \alias{extract_data_from_api}
 \title{Extract Data from World Bank APIs (Data360 or EFI)}
 \usage{
-extract_data_from_api(dataset_id, indicator_ids, source, verbose = FALSE)
+extract_data_from_api(
+  dataset_id,
+  indicator_ids,
+  source,
+  verbose = FALSE,
+  extra_query = NULL
+)
 }
 \arguments{
 \item{dataset_id}{A character string specifying the dataset ID (e.g., \code{"WDI"}).}
@@ -16,6 +22,10 @@ Must be one of \code{"d360"} or \code{"efi"}.}
 
 \item{verbose}{Logical; if \code{TRUE}, prints detailed request information
 (including URLs and raw responses for each request).}
+
+\item{extra_query}{Optional named list of additional query filters appended to
+Data360 requests (e.g. \code{list(SECTOR = "S13")}). Ignored for
+\code{source = "efi"}.}
 }
 \value{
 A list of length two:

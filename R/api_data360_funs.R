@@ -59,6 +59,9 @@ extract_dataset_id <- function(input_id, splitchar = '.') {
 #'        Must be one of \code{"d360"} or \code{"efi"}.
 #' @param verbose Logical; if \code{TRUE}, prints detailed request information
 #'        (including URLs and raw responses for each request).
+#' @param extra_query Optional named list of additional query filters appended to
+#'        Data360 requests (e.g. \code{list(SECTOR = "S13")}). Ignored for
+#'        \code{source = "efi"}.
 #'
 #' @return A list of length two:
 #' \describe{
@@ -97,15 +100,19 @@ extract_dataset_id <- function(input_id, splitchar = '.') {
 extract_data_from_api <- function(dataset_id,
                                   indicator_ids,
                                   source,
-                                  verbose = FALSE) {
+                                  verbose = FALSE,
+                                  extra_query = NULL) {
 
   # Base URLs (define these beforehand)
   d360_baseurl <- "https://data360api.worldbank.org/data360/data"
   efi_baseurl <- "https://datacatalogapi.worldbank.org/dexapps/efi/data"
 
+  extra_query_string <- paste0("&", names(extra_query), "=", unlist(extra_query), collapse = "")
+
   if (source == 'd360') {
     url <- paste0(d360_baseurl, "?DATABASE_ID=", dataset_id,
                   "&INDICATOR=", paste(indicator_ids, collapse = ","),
+                  extra_query_string,
                   "&skip=0")
   } else {
     url <- paste0(efi_baseurl, "?datasetId=", dataset_id,
@@ -133,6 +140,7 @@ extract_data_from_api <- function(dataset_id,
         if (source == 'd360') {
           fetch_url <- paste0(d360_baseurl, "?DATABASE_ID=", dataset_id,
                               "&INDICATOR=", paste(indicator_ids, collapse = ","),
+                              extra_query_string,
                               "&skip=", i)
         } else {
           fetch_url <- paste0(efi_baseurl, "?datasetId=", dataset_id,
