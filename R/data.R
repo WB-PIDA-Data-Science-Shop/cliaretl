@@ -363,11 +363,11 @@
 #' @keywords datasets
 "epl"
 
-#' World Bank EFI Data 360 Indicators
+#' World Bank Data 360 Indicators
 #'
-#' This dataset contains a cleaned slice of the World Bank EFI (Data 360) database.
+#' This dataset contains a cleaned slice of the World Bank Data 360 database.
 #'
-#' @format A data frame with 8632 rows and 64 variables:
+#' @format A data frame with 8677 rows and 150 variables:
 #' \describe{
 #'   \item{country_code}{The World Bank World Bank-3166 country code}
 #'   \item{year}{Year}
@@ -432,6 +432,92 @@
 #'   \item{wb_wdi_iq_spi_pil4}{Statistical performance indicators (SPI): Pillar 4 data sources score (scale 0-100)}
 #'   \item{wb_wdi_iq_spi_pil5}{Statistical performance indicators (SPI): Pillar 5 data infrastructure score (scale 0-100)}
 #'   \item{wb_wdi_tm_val_fuel_zs_un}{Fuel imports (Percent of merchandise imports)}
+#'   \item{imf_fm_g_x_g01_gdp_pt}{Expenditure (\% of GDP)}
+#'   \item{imf_fm_g_xwdg_g01_gdp_pt}{Gross debt (\% of GDP)}
+#'   \item{imf_fm_ggcb_g01_pgdp_pt}{Cyclically adjusted balance \% of GDP}
+#'   \item{imf_fm_ggcbp_g01_pgdp_pt}{Cyclically adjusted primary balance \% of potential GDP}
+#'   \item{imf_fm_ggr_g01_gdp_pt}{Government revenue, percent of GDP}
+#'   \item{imf_fm_ggxcnl_g01_gdp_pt}{Net lending/borrowing (also referred as overall balance percent of GDP}
+#'   \item{imf_fm_ggxonlb_g01_gdp_pt}{Primary net lending/borrowing (also referred as primary balance) (\% of GDP)}
+#'   \item{imf_fm_ggxwdn_g01_gdp_pt}{Net debt (\% of GDP)}
+#'   \item{imf_gfscofog_geaf_g14_gdp_pt}{Expenditure on fuel & energy, Percent of GDP}
+#'   \item{imf_gfscofog_ged_g14_gdp_pt}{Expenditure on defense, Percent of GDP}
+#'   \item{imf_gfscofog_gedc_g14_gdp_pt}{Expenditure on civil defense, Percent of GDP}
+#'   \item{imf_gfscofog_gedm_g14_gdp_pt}{Expenditure on military defense, Percent of GDP}
+#'   \item{imf_gfscofog_gednec_g14_gdp_pt}{Expenditure on defense n.e.c., Percent of GDP}
+#'   \item{imf_gfscofog_gedr_g14_gdp_pt}{Expenditure on defense R&D, Percent of GDP}
+#'   \item{imf_gfscofog_gedto_g14_pt}{Expenditure on defense, Percent of total expenditure}
+#'   \item{imf_gfscofog_gee_g14_gdp_pt}{Expenditure on education, Percent of GDP}
+#'   \item{imf_gfscofog_geee_g14_gdp_pt}{Expenditure on subsidiary services to education, Percent of GDP}
+#'   \item{imf_gfscofog_geel_g14_gdp_pt}{Expenditure on education not definable by level, Percent of GDP}
+#'   \item{imf_gfscofog_geen_g14_gdp_pt}{Expenditure on post-secondary non-tertiary education, Percent of GDP}
+#'   \item{imf_gfscofog_geeo_g14_gdp_pt}{Expenditure on education n.e.c., Percent of GDP}
+#'   \item{imf_gfscofog_geep_g14_gdp_pt}{Expenditure on pre-primary & primary education, Percent of GDP}
+#'   \item{imf_gfscofog_geer_g14_gdp_pt}{Expenditure on education R&D, Percent of GDP}
+#'   \item{imf_gfscofog_gees_g14_gdp_pt}{Expenditure on secondary education, Percent of GDP}
+#'   \item{imf_gfscofog_geet_g14_gdp_pt}{Expenditure on tertiary education, Percent of GDP}
+#'   \item{imf_gfscofog_geeto_g14_pt}{Expenditure on education, Percent of total expenditure}
+#'   \item{imf_gfscofog_gegpb_g14_gdp_pt}{Expenditure on basic research, Percent of GDP}
+#'   \item{imf_gfscofog_gegpc_g14_gdp_pt}{Expenditure on exec/leg, fiscal, & external affairs, Percent of GDP}
+#'   \item{imf_gfscofog_gegpt_g14_gdp_pt}{Transfers between different levels of govt, Percent of GDP}
+#'   \item{imf_gfscofog_gehw_g14_gdp_pt}{Expenditure on water supply, Percent of GDP}
+#'   \item{imf_gfscofog_gel_g14_gdp_pt}{Expenditure on health, Percent of GDP}
+#'   \item{imf_gfscofog_gelh_g14_gdp_pt}{Expenditure on hospital services, Percent of GDP}
+#'   \item{imf_gfscofog_gelm_g14_gdp_pt}{Expenditure on medical products, appliances, & equip, Percent of GDP}
+#'   \item{imf_gfscofog_gelr_g14_gdp_pt}{Expenditure on health R&D, Percent of GDP}
+#'   \item{imf_gfscofog_gelto_g14_pt}{Expenditure on health, Percent of total expenditure}
+#'   \item{imf_gfscofog_genb_g14_gdp_pt}{Expenditure on biodiversity & landscape protection, Percent of GDP}
+#'   \item{imf_gfscofog_genm_g14_gdp_pt}{Expenditure on waste management, Percent of GDP}
+#'   \item{imf_gfscofog_geno_g14_gdp_pt}{Expenditure on environmental protection n.e.c., Percent of GDP}
+#'   \item{imf_gfscofog_genp_g14_gdp_pt}{Expenditure on pollution abatement, Percent of GDP}
+#'   \item{imf_gfscofog_genr_g14_gdp_pt}{Expenditure on environmental protection R&D, Percent of GDP}
+#'   \item{imf_gfscofog_gento_g14_pt}{Expenditure on environment protection, Percent of total expenditure}
+#'   \item{imf_gfscofog_genw_g14_gdp_pt}{Expenditure on waste water management, Percent of GDP}
+#'   \item{imf_gfscofog_gep_g14_gdp_pt}{Expenditure on public order & safety, Percent of GDP}
+#'   \item{imf_gfscofog_gepf_g14_gdp_pt}{Expenditure on fire protection services, Percent of GDP}
+#'   \item{imf_gfscofog_gepl_g14_gdp_pt}{Expenditure on law courts, Percent of GDP}
+#'   \item{imf_gfscofog_gepo_g14_gdp_pt}{Expenditure on public order & safety n.e.c., Percent of GDP}
+#'   \item{imf_gfscofog_gepp_g14_gdp_pt}{Expenditure on prisons, Percent of GDP}
+#'   \item{imf_gfscofog_gepr_g14_gdp_pt}{Expenditure on public order & safety R&D, Percent of GDP}
+#'   \item{imf_gfscofog_geps_g14_gdp_pt}{Expenditure on police services, Percent of GDP}
+#'   \item{imf_gfscofog_gepto_g14_pt}{Expenditure on public order & safety, Percent of total expenditure}
+#'   \item{imf_gfscofog_gesp_g14_gdp_pt}{Expenditure on social protection, Percent of GDP}
+#'   \item{imf_gfscofog_gespp_g14_gdp_pt}{Expenditure on social protection n.e.c., Percent of GDP}
+#'   \item{imf_gfscofog_gespr_g14_gdp_pt}{Expenditure on social protection R&D, Percent of GDP}
+#'   \item{imf_gfscofog_gesps_g14_gdp_pt}{Expenditure on sickness & disability, Percent of GDP}
+#'   \item{imf_gfscofog_gespto_g14_pt}{Expenditure on social protection, Percent of total expenditure}
+#'   \item{imf_gfscofog_gespu_g14_gdp_pt}{Expenditure on unemployment, Percent of GDP}
+#'   \item{imf_gfscofog_geto_g14_gdp_pt}{Expenditure, Percent of GDP}
+#'   \item{wb_wwbi_bi_emp_frml_pb_ed_zs}{Public sector employment, as a share of formal employment, by industry: Education}
+#'   \item{wb_wwbi_bi_emp_frml_pb_he_zs}{Public sector employment, as a share of formal employment, by industry: Health}
+#'   \item{wb_wwbi_bi_emp_frml_pb_zs}{Measures the number of public sector paid employees}
+#'   \item{wb_wwbi_bi_emp_pwrk_ed_pb_zs}{Education workers, as a share of public paid employees}
+#'   \item{wb_wwbi_bi_emp_pwrk_he_pb_zs}{Health workers, as a share of public paid employees}
+#'   \item{wb_wwbi_bi_emp_totl_no}{Number of employed individuals}
+#'   \item{wb_wwbi_bi_emp_totl_no_ed}{Number of employed employees, by industry: Education}
+#'   \item{wb_wwbi_bi_emp_totl_no_he}{Number of employed employees, by industry: Health}
+#'   \item{wb_wwbi_bi_emp_totl_no_pa}{Number of employed employees, by industry: Public adminstration}
+#'   \item{wb_wwbi_bi_emp_totl_pb_tt_zs}{Proportion of total employees with tertiary education working in public sector}
+#'   \item{wb_wwbi_bi_pwk_prvs_tt_zs}{Individuals with tertiary education as a share of private paid employees}
+#'   \item{wb_wwbi_bi_pwk_pubs_fe_zs}{Number of female public paid employees/Total number of public paid employees.}
+#'   \item{wb_wwbi_bi_wag_pubs_fm}{Female to male wage ratio in the public sector, based on mean wages.}
+#'   \item{wb_wwbi_bi_pwk_pubs_no}{Number of public paid employees}
+#'   \item{wb_wwbi_bi_pwk_pubs_no_ed}{Number of public paid employees, by industry: Education}
+#'   \item{wb_wwbi_bi_pwk_pubs_no_he}{Number of public paid employees, by industry: Health}
+#'   \item{wb_wwbi_bi_pwk_pubs_no_pa}{Number of public paid employees, by industry: Public adminstration}
+#'   \item{wb_wwbi_bi_pwk_pubs_sn_fe_zs}{Number of female public paid employees who work as senior official (managers) / Number of public paid employees work as senior official (managers).}
+#'   \item{wb_wwbi_bi_pwk_pubs_tt_zs}{Measures the number of public paid employees with tertiary education as a share of total public employment}
+#'   \item{wb_wwbi_bi_pwk_totl_no}{Number of paid employees}
+#'   \item{wb_wwbi_bi_pwk_totl_no_ed}{Number of paid employees, by industry: Education}
+#'   \item{wb_wwbi_bi_pwk_totl_no_he}{Number of paid employees, by industry: Health}
+#'   \item{wb_wwbi_bi_pwk_totl_no_pa}{Number of paid employees, by industry: Public adminstration}
+#'   \item{wb_wwbi_bi_wag_cprs_pb_zs}{Ratios of the 90th percentile of weekly wage for public paid employees/10th percentile of weekly wage for public paid employees.}
+#'   \item{wb_wwbi_bi_wag_cprs_pv_zs}{Pay compression ratio in private sector (ratio of 90th/10th percentile earners)}
+#'   \item{wb_wwbi_bi_wag_prem_ed_gp}{Public sector wage premium, by industry: Education (compared to all private employees)}
+#'   \item{wb_wwbi_bi_wag_prem_he_gp}{Public sector wage premium, by industry: Health (compared to all private employees)}
+#'   \item{wb_wwbi_bi_wag_prem_pb_gp}{Percentage differences in public sector wages compared to private sector wages (in local currency units) controlling for education, age, gender, and location.}
+#'   \item{wb_wwbi_bi_wag_totl_gd_zs}{General government wave bill in proportion to country GDP (based on PPP; 2009 dollars). The wage bill is defined as the total compensation (in cash or in-kind) payable to a government employee in exchange for work. Wage bill includes wages and salaries, allowances, and social security contributions made on behalf of employees to social insurance schemes.}
+#'   \item{wb_wwbi_bi_wag_totl_pb_zs}{Measures the total compensation (in cash or in-kind) payable to a government employee in exchange for work.}
 #'   \item{wb_gtmi_pfm_mis}{Measures whether there is an operational FMIS, a TSA, a Tax MIS, a Customs MIS, a DMS, a PIMS, and e-procurement in place}
 #' }
 #'
@@ -498,10 +584,96 @@
 #'   \item \strong{wb_wdi_iq_spi_pil4}: The data sources overall score is a composity measure of whether countries have data available from the following sources: Censuses and surveys, administrative data, geospatial data, and private sector/citizen generated data.  The data sources (input) pillar is segmented by four types of sources generated by (i) the statistical office (censuses and surveys), and sources accessed from elsewhere such as (ii)  administrative data, (iii) geospatial data, and (iv) private sector data and citizen generated data. The appropriate balance between these source types will vary depending on a country’s institutional setting and the maturity of its statistical system. High scores should reflect the extent to which the sources being utilized enable the necessary statistical indicators to be generated. For example, a low score on environment statistics (in the data production pillar) may reflect a lack of use of (and low score for) geospatial data (in the data sources pillar). This type of linkage is inherent in the data cycle approach and can help highlight areas for investment required if country needs are to be met.
 #'   \item \strong{wb_wdi_iq_spi_pil5}: The data infrastructure  pillar  overall score measures the hard and soft infrastructure segments, itemizing essential cross cutting requirements for an effective statistical system.  The segments are: (i) legislation and governance covering the existence of laws and a functioning institutional framework for the statistical system; (ii) standards and methods addressing compliance with recognized frameworks and concepts; (iii) skills including level of skills within the statistical system and among users (statistical literacy); (iv) partnerships reflecting the need for the statistical system to be inclusive and coherent; and (v) finance mobilized both domestically and from donors.
 #'   \item \strong{wb_wdi_tm_val_fuel_zs_un}: Fuels comprise the commodities in SITC section 3 (mineral fuels, lubricants and related materials).
+#'   \item \strong{imf_fm_g_x_g01_gdp_pt}: Government expenditure, percent of GDP.General government final consumption expenditure (formerly general government consumption) includes all government current expenditures for purchases of goods and services (including compensation of employees). It also includes most expenditures on national defense and security, but excludes government military expenditures that are part of government capital formation.
+#'   \item \strong{imf_fm_g_xwdg_g01_gdp_pt}: WEO: Gross debt consists of all liabilities that require payment or payments of interest and/or principal by the debtor to the creditor at a date or dates in the future. This includes debt liabilities in the form of SDRs, currency and deposits, debt securities, loans, insurance, pensions and standardized guarantee schemes, and other accounts payable. Thus, all liabilities in the GFSM 2001 system are debt, except for equity and investment fund shares and financial derivatives and employee stock options. Debt can be valued at current market, nominal, or face values
+#'   \item \strong{imf_fm_ggcb_g01_pgdp_pt}: Cyclically adjusted balance \% of GDP
+#'   \item \strong{imf_fm_ggcbp_g01_pgdp_pt}: Cyclically adjusted balance excluding net interest payment (interest expenditure minus interest revenue).
+#'   \item \strong{imf_fm_ggr_g01_gdp_pt}: Government revenue, percent of GDP.Tax revenue refers to compulsory transfers to the central government for public purposes. Certain compulsory transfers such as fines, penalties, and most social security contributions are excluded. Refunds and corrections of erroneously collected tax revenue are treated as negative revenue.
+#'   \item \strong{imf_fm_ggxcnl_g01_gdp_pt}: Net lending/borrowing (also referred as overall balance percent of GDP
+#'   \item \strong{imf_fm_ggxonlb_g01_gdp_pt}: Overall balance excluding net interest payment (interest expenditure minus interest revenue).
+#'   \item \strong{imf_fm_ggxwdn_g01_gdp_pt}: Gross debt minus financial assets corresponding to debt instruments. These financial assets are: monetary gold and SDRs, currency and deposits, debt securities, loans, insurance, pension, and standardized guarantee schemes, and other accounts receivable. In some countries the reported net debt can deviate from this definition on the basis of available information and national fiscal accounting practices.
+#'   \item \strong{imf_gfscofog_geaf_g14_gdp_pt}: Expenditure on fuel & energy, Percent of GDP
+#'   \item \strong{imf_gfscofog_ged_g14_gdp_pt}: Military expenditure (\% of GDP).Military expenditures data from SIPRI are derived from the NATO definition, which includes all current and capital expenditures on the armed forces, including peacekeeping forces; defense ministries and other government agencies engaged in defense projects; paramilitary forces, if these are judged to be trained and equipped for military operations; and military space activities. Such expenditures include military and civil personnel, including retirement pensions of military personnel and social services for personnel; operation and maintenance; procurement; military research and development; and military aid (in the military expenditures of the donor country). Excluded are civil defense and current expenditures for previous military activities, such as for veterans' benefits, demobilization, conversion, and destruction of weapons. This definition cannot be applied for all countries, however, since that would require much more detailed information than is available about what is included in military budgets and off-budget military expenditure items. (For example, military budgets might or might not cover civil defense, reserves and auxiliary forces, police and paramilitary forces, dual-purpose forces such as military and civilian police, military grants in kind, pensions for military personnel, and social security contributions paid by one part of government to another.)
+#'   \item \strong{imf_gfscofog_gedc_g14_gdp_pt}: Expenditure on civil defense, Percent of GDP. Civil defense Expenditure are part of the Government expenditure, percent of GDP
+#'   \item \strong{imf_gfscofog_gedm_g14_gdp_pt}: Military expenditure percent of GDP): Military expenditures data from SIPRI are derived from the NATO definition, which includes all current and capital expenditures on the armed forces, including peacekeeping forces; defense ministries and other government agencies engaged in defense projects; paramilitary forces, if these are judged to be trained and equipped for military operations; and military space activities. Such expenditures include military and civil personnel, including retirement pensions of military personnel and social services for personnel; operation and maintenance; procurement; military research and development; and military aid (in the military expenditures of the donor country). Excluded are civil defense and current expenditures for previous military activities, such as for veterans' benefits, demobilization, conversion, and destruction of weapons. This definition cannot be applied for all countries, however, since that would require much more detailed information than is available about what is included in military budgets and off-budget military expenditure items. (For example, military budgets might or might not cover civil defense, reserves and auxiliary forces, police and paramilitary forces, dual-purpose forces such as military and civilian police, military grants in kind, pensions for military personnel, and social security contributions paid by one part of government to another.)
+#'   \item \strong{imf_gfscofog_gednec_g14_gdp_pt}: Expenditure on police services, Percent of GDP
+#'   \item \strong{imf_gfscofog_gedr_g14_gdp_pt}: Government defense R&D funding as a share of GDP
+#'   \item \strong{imf_gfscofog_gedto_g14_pt}: Military expenditure as a percentage of GDP is calculated as the unweighted country average within each country group.
+#'   \item \strong{imf_gfscofog_gee_g14_gdp_pt}: Government expenditure on education, total (percent of GDP) . Expenditure on education are part of the Government expenditure, percent of GDP
+#'   \item \strong{imf_gfscofog_geee_g14_gdp_pt}: Expenditure on subsidiary services to education, Percent of GDP
+#'   \item \strong{imf_gfscofog_geel_g14_gdp_pt}: Expenditure on education not definable by level, Percent of GDP
+#'   \item \strong{imf_gfscofog_geen_g14_gdp_pt}: Expenditure on secondary and primary education (\% of government expenditure on education)
+#'   \item \strong{imf_gfscofog_geeo_g14_gdp_pt}: Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP. They include both capital and current expenditures in the four main sectors: Business enterprise, Government, Higher education and Private non-profit. R&D covers basic research, applied research, and experimental development.
+#'   \item \strong{imf_gfscofog_geep_g14_gdp_pt}: Expenditure on pre-primary & primary education, Percent of GDP
+#'   \item \strong{imf_gfscofog_geer_g14_gdp_pt}: Public Expenditure on education R&D, Percent of GDP.Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP. They include both capital and current expenditures in the four main sectors: Business enterprise, Government, Higher education and Private non-profit. R&D covers basic research, applied research, and experimental development.
+#'   \item \strong{imf_gfscofog_gees_g14_gdp_pt}: Government expenditure on education, total (\% of GDP)
+#'   \item \strong{imf_gfscofog_geet_g14_gdp_pt}: Expenditure on tertiary education (\% of government expenditure on education)
+#'   \item \strong{imf_gfscofog_geeto_g14_pt}: Current health expenditure (\% of GDP). General government expenditure on education (current, capital, and transfers) is expressed as a percentage of GDP. It includes expenditure funded by transfers from international sources to government. General government usually refers to local, regional and central governments.
+#'   \item \strong{imf_gfscofog_gegpb_g14_gdp_pt}: Expenditure on basic research, Percent of GDP
+#'   \item \strong{imf_gfscofog_gegpc_g14_gdp_pt}: Expenditure on exec/leg, fiscal, & external affairs, Percent of GDP
+#'   \item \strong{imf_gfscofog_gegpt_g14_gdp_pt}: Transfers between different levels of govt, Percent of GDP
+#'   \item \strong{imf_gfscofog_gehw_g14_gdp_pt}: Expenditure on water supply, Percent of GDP
+#'   \item \strong{imf_gfscofog_gel_g14_gdp_pt}: Expenditure on health, Percent of GDP. Level of current health expenditure expressed as a percentage of GDP. Estimates of current health expenditures include healthcare goods and services consumed during each year. This indicator does not include capital health expenditures such as buildings, machinery, IT and stocks of vaccines for emergency or outbreaks.
+#'   \item \strong{imf_gfscofog_gelh_g14_gdp_pt}: Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP. They include both capital and current expenditures in the four main sectors: Business enterprise, Government, Higher education and Private non-profit. R&D covers basic research, applied research, and experimental development.
+#'   \item \strong{imf_gfscofog_gelm_g14_gdp_pt}: Expenditure on medical products, appliances, & equip (\% of government expenditure on education)
+#'   \item \strong{imf_gfscofog_gelr_g14_gdp_pt}: Expenditure on health R&D, Percent of GDP
+#'   \item \strong{imf_gfscofog_gelto_g14_pt}: Total expenditure on health as a percentage of gross domestic product
+#'   \item \strong{imf_gfscofog_genb_g14_gdp_pt}: Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP on biodiversity & landscape protection
+#'   \item \strong{imf_gfscofog_genm_g14_gdp_pt}: Expenditure on waste management, Percent of GDP
+#'   \item \strong{imf_gfscofog_geno_g14_gdp_pt}: Expenditure on environmental protection n.e.c., Percent of GDP
+#'   \item \strong{imf_gfscofog_genp_g14_gdp_pt}: Expenditure on pollution abatement , \% of GDP . International Monetary Fund (IMF), Statistics Department. 2021. Government Finance Statistics (GFS) Database. https://data.imf.org/?sk=a0867067-d23c-4ebc-ad23-d3b015045405. Accessed on 2023-06-17; International Monetary Fund (IMF), Statistics Department (Government Finance Division) Questionnaire.
+#'   \item \strong{imf_gfscofog_genr_g14_gdp_pt}: Expenditure on environmental protection R&D as percent of GDP
+#'   \item \strong{imf_gfscofog_gento_g14_pt}: Government spends on environmental protection measures, as a percentage of the country’s GDP. These measures are part of a specified set of activities, as outlined by the framework of the Classification of Functions of Government (COFOG), and include pollution abatement, protection of biodiversity, waste management and more.
+#'   \item \strong{imf_gfscofog_genw_g14_gdp_pt}: Expenditure on waste water management, Percent of GDP
+#'   \item \strong{imf_gfscofog_gep_g14_gdp_pt}: Expenditure on public order & safety, Percent of GDP
+#'   \item \strong{imf_gfscofog_gepf_g14_gdp_pt}: Expenditure on fire protection services (\% of government expenditure on civil defense spending)
+#'   \item \strong{imf_gfscofog_gepl_g14_gdp_pt}: Expenditure on law courts, Percent of GDP
+#'   \item \strong{imf_gfscofog_gepo_g14_gdp_pt}: Expenditure on public order & safety n.e.c., Percent of GDP
+#'   \item \strong{imf_gfscofog_gepp_g14_gdp_pt}: Expenditure on prisons, Percent of GDP
+#'   \item \strong{imf_gfscofog_gepr_g14_gdp_pt}: Government current expenditures: Public order and safety R&D, Percent of GDP
+#'   \item \strong{imf_gfscofog_geps_g14_gdp_pt}: Expenditure on police services, Percent of GDP
+#'   \item \strong{imf_gfscofog_gepto_g14_pt}: Government expenditure on public order and safety, percent of total expenditure
+#'   \item \strong{imf_gfscofog_gesp_g14_gdp_pt}: Expenditure on social protection, Percent of GDP. Social spending is measured on the basis of annual data on government spending on health and education using a database created by the Fiscal Affairs Department (FAD), and checked for accuracy by IMF staff from each country desk. Source: Social Spending and Social Protection in IMF-Supported Programs
+#'   \item \strong{imf_gfscofog_gespp_g14_gdp_pt}: Government expenditures by function of social protection as percentage of GDP
+#'   \item \strong{imf_gfscofog_gespr_g14_gdp_pt}: Public Expenditure social protection as \% of GDP
+#'   \item \strong{imf_gfscofog_gesps_g14_gdp_pt}: Expenditure on sickness & disability (\% of government expenditure on social spending)
+#'   \item \strong{imf_gfscofog_gespto_g14_pt}: Social expenditure comprises cash benefits, direct in-kind provision of goods and services, and tax breaks with social purposes. Benefits may be targeted at low-income households, the elderly, disabled, sick, unemployed, or young persons. To be considered "social", programmes have to involve either redistribution of resources across households or compulsory participation. Social benefits are classified as public when general government (that is central, state, and local governments, including social security funds) controls the relevant financial flows. All social benefits not provided by general government are considered private. Private transfers between households are not considered as "social" and not included here. Net total social expenditure includes both public and private expenditure. It also accounts for the effect of the tax system by direct and indirect taxation and by tax breaks for social purposes. This indicator is measured as a percentage of GDP or USD per capita.
+#'   \item \strong{imf_gfscofog_gespu_g14_gdp_pt}: Public unemployment spending total, percent of GDP. Unemployment spending are sub-part of the Government expenditure, percent of GDP
+#'   \item \strong{imf_gfscofog_geto_g14_gdp_pt}: Government expenditure, percent of GDP \% of GDP. Source. https://www.imf.org/external/datamapper/exp@FPP/USA/FRA/JPN/GBR/SWE/ESP/ITA/ZAF/IND
+#'   \item \strong{wb_wwbi_bi_emp_frml_pb_ed_zs}: Public sector employment, as a share of formal employment, by industry: Education
+#'   \item \strong{wb_wwbi_bi_emp_frml_pb_he_zs}: Public sector employment, as a share of formal employment, by industry: Health
+#'   \item \strong{wb_wwbi_bi_emp_frml_pb_zs}: Number of public sector paid employees/ Number of formal employees. Formal employment is defined by having access to at least one of following benefits (contract, health insurance, union membership, or social security)
+#'   \item \strong{wb_wwbi_bi_emp_pwrk_ed_pb_zs}: Education workers, as a share of public paid employees
+#'   \item \strong{wb_wwbi_bi_emp_pwrk_he_pb_zs}: Health workers, as a share of public paid employees
+#'   \item \strong{wb_wwbi_bi_emp_totl_no}: Number of employed individuals
+#'   \item \strong{wb_wwbi_bi_emp_totl_no_ed}: Number of employed employees, by industry: Education
+#'   \item \strong{wb_wwbi_bi_emp_totl_no_he}: Number of employed employees, by industry: Health
+#'   \item \strong{wb_wwbi_bi_emp_totl_no_pa}: Number of employed employees, by industry: Public adminstration
+#'   \item \strong{wb_wwbi_bi_emp_totl_pb_tt_zs}: Proportion of total employees with tertiary education working in public sector
+#'   \item \strong{wb_wwbi_bi_pwk_prvs_tt_zs}: Individuals with tertiary education as a share of private paid employees
+#'   \item \strong{wb_wwbi_bi_pwk_pubs_fe_zs}: Number of female public paid employees/Total number of public paid employees. The indicator here is based on paid employee only. Thus, we exclude working individual with other employment type (selfemployed, non-paid employee, employer, etc.) when calculating this indicator. It should not be viewed as the share of female in labor force.
+#'   \item \strong{wb_wwbi_bi_wag_pubs_fm}: Female to male wage ratio in the public sector, based on mean wages.
+#'   \item \strong{wb_wwbi_bi_pwk_pubs_no}: Number of public paid employees
+#'   \item \strong{wb_wwbi_bi_pwk_pubs_no_ed}: Number of public paid employees, by industry: Education
+#'   \item \strong{wb_wwbi_bi_pwk_pubs_no_he}: Number of public paid employees, by industry: Health
+#'   \item \strong{wb_wwbi_bi_pwk_pubs_no_pa}: Number of public paid employees, by industry: Public adminstration
+#'   \item \strong{wb_wwbi_bi_pwk_pubs_sn_fe_zs}: Number of female public paid employees who work as senior official (managers) / Number of public paid employees work as senior official (managers). Managers plan, direct, coordinate and evaluate the overall activities of enterprises, governments, and other organizations. This classification includes chief executives, senior officials, legislators, and managers of any kind.
+#'   \item \strong{wb_wwbi_bi_pwk_pubs_tt_zs}: Number of public (private) paid employees with tertiary education (no education, primary education, secondary education / Total number of public (private) paid employees
+#'   \item \strong{wb_wwbi_bi_pwk_totl_no}: Number of paid employees
+#'   \item \strong{wb_wwbi_bi_pwk_totl_no_ed}: Number of paid employees, by industry: Education
+#'   \item \strong{wb_wwbi_bi_pwk_totl_no_he}: Number of paid employees, by industry: Health
+#'   \item \strong{wb_wwbi_bi_pwk_totl_no_pa}: Number of paid employees, by industry: Public adminstration
+#'   \item \strong{wb_wwbi_bi_wag_cprs_pb_zs}: Ratios of the 90th percentile of weekly wage for public paid employees/10th percentile of weekly wage for public paid employees.
+#'   \item \strong{wb_wwbi_bi_wag_cprs_pv_zs}: Pay compression ratio in private sector (ratio of 90th/10th percentile earners)
+#'   \item \strong{wb_wwbi_bi_wag_prem_ed_gp}: Public sector wage premium, by industry: Education (compared to all private employees)
+#'   \item \strong{wb_wwbi_bi_wag_prem_he_gp}: Public sector wage premium, by industry: Health (compared to all private employees)
+#'   \item \strong{wb_wwbi_bi_wag_prem_pb_gp}: Percentage differences in public sector wages compared to private sector wages (in local currency units) controlling for education, age, gender, and location.
+#'   \item \strong{wb_wwbi_bi_wag_totl_gd_zs}: General government wave bill in proportion to country GDP (based on PPP; 2009 dollars). The wage bill is defined as the total compensation (in cash or in-kind) payable to a government employee in exchange for work. Wage bill includes wages and salaries, allowances, and social security contributions made on behalf of employees to social insurance schemes.
+#'   \item \strong{wb_wwbi_bi_wag_totl_pb_zs}: The wage bill is defined as the total compensation (in cash or in-kind) payable to a government employee in exchange for work. Wage bill includes wages and salaries, allowances, and social security contributions made on behalf of employees to social insurance schemes.
 #'   \item \strong{wb_gtmi_pfm_mis}: CLIAR made Index of PFM MIS based on GTMI data. Considers whether there's an operational FMIS (GTMI_I-5), a TSA (GTMI_I-6), a Tax MIS (GTMI_I-7), a DMS (GTMI_I-13), Customs MIS (GTMI_I-8), a PIMS (GTMI_I-14), and an e-Procurement system in place.
 #' }
 #'
-#' @source World Bank EFI Data 360 (as provided by you)
+#' @source World Bank Data 360. \url{https://data360.worldbank.org}
 #' @docType data
 #' @name d360_efi_data
 #' @keywords datasets governance institutions efi data360
