@@ -157,6 +157,10 @@ db_variables_updated <- db_variables_updated |>
     )
   )
 
+# 1.5 Bertelsman Transformation Index: drop Efficient use of assets
+db_variables_updated <- db_variables_updated |>
+  filter(variable != "bs_bti_q15_1")
+
 # export data -----------------------------------------------------
 # Written to a separate file rather than over the previous year's dictionary:
 # this script always starts from that untouched file, so re-running it stays
