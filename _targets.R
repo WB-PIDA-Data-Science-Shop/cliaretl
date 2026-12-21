@@ -2,7 +2,7 @@
 #
 # Orchestrates the full pipeline, from raw source extraction
 # (data-raw/source/*.R) through the compiled panel, CTF transformations, and
-# the indicators map (analysis/01-04*.R).
+# the indicators map (etl/00-04*.R).
 #
 # Every script stays the single, actual implementation -- nothing is
 # duplicated into R/ functions. Each script gets a `format = "file"` target
@@ -16,6 +16,11 @@
 # Visualise with: targets::tar_visnetwork()
 
 library(targets)
+
+# Reference year of the dictionary being produced. Bump this at each yearly
+# update; the metadata/extraction scripts derive their input/output file names
+# from it, and targets reruns them when it changes.
+ref_year <- 2026
 
 tar_option_set(
   packages = c(
@@ -171,7 +176,7 @@ list(
   tar_target(d360_efi_api_script, "data-raw/source/d360_efi_api.R", format = "file"),
   tar_target(d360_efi_data, {
     d360_metadata_file
-    source_script_env(d360_efi_api_script)$d360_efi_data
+    source_script_env(d360_efi_api_script, ref_year = ref_year)$d360_efi_data
   }),
 
   # ==========================================================================
@@ -191,33 +196,46 @@ list(
   }),
 
   # ==========================================================================
-  # STAGE 2: dictionary & extraction QC -- analysis/01*.R
+  # STAGE 2: dictionary & extraction QC -- etl/00*.R, etl/01*.R
   # ==========================================================================
 
   # db_variables/db_variables_final/family_order's actual VALUES come only
-  # from db_variables_2025.rds + a hardcoded family_order table inside the
+  # from db_variables_{ref_year}_updated.rds (00-update_metadata.R applies the
+  # change log to db_variables_{ref_year - 1}.rds) + a hardcoded family_order table inside the
   # script -- the cliaretl::x reads in 01-extraction.R are namespace access
   # (resolve automatically once the package is loaded, no injection needed)
   # used only for QC message printing. The bare references below force
   # those 14 targets to run first, so the QC messages reflect this run's
   # fresh pulls rather than a stale previously-installed version.
-  tar_target(db_variables_2025_file,
-             "data-raw/input/cliar/db_variables/db_variables_2025.rds",
-             format = "file"),
-  tar_target(extraction_script, "analysis/01-extraction.R", format = "file"),
+  tar_target(
+    db_variables_prev_file,
+    sprintf("data-raw/input/cliar/db_variables/db_variables_%s.rds", ref_year - 1),
+    format = "file"
+  ),
+  tar_target(update_metadata_script, "etl/00-update_metadata.R", format = "file"),
+  tar_target(
+    db_variables_updated_file,
+    {
+      db_variables_prev_file # force: script re-reads this file by its own path
+      source_script_env(update_metadata_script, ref_year = ref_year)
+      here::here("data-raw", "output", sprintf("db_variables_%s_updated.rds", ref_year))
+    },
+    format = "file"
+  ),
+  tar_target(extraction_script, "etl/01-extraction.R", format = "file"),
   tar_target(extraction_env, {
-    db_variables_2025_file
+    db_variables_updated_file
     debt_transparency; wdi_indicators; pefa_assessments; romelli; vdem_data
     gfdb; heritage; pmr; epl; d360_efi_data; fraser; aspire; wbl_data; scorecard
     bready
-    source_script_env(extraction_script)
+    source_script_env(extraction_script, ref_year = ref_year)
   }),
   tar_target(db_variables, extraction_env$db_variables),
   tar_target(db_variables_final, extraction_env$db_variables_final),
   tar_target(family_order, extraction_env$family_order),
 
   # this one genuinely reads its comparison sources as bare globals
-  tar_target(extraction_qc_script, "analysis/01.1-extraction_quality_control.R", format = "file"),
+  tar_target(extraction_qc_script, "etl/01.1-extraction_quality_control.R", format = "file"),
   tar_target(extraction_qc, {
     source_script_env(
       extraction_qc_script,
@@ -230,10 +248,10 @@ list(
   }),
 
   # ==========================================================================
-  # STAGE 3: compiled indicators panel -- analysis/02*.R
+  # STAGE 3: compiled indicators panel -- etl/02*.R
   # ==========================================================================
 
-  tar_target(compiled_indicators_script, "analysis/02-compiled_indicators_panel.R", format = "file"),
+  tar_target(compiled_indicators_script, "etl/02-compiled_indicators_panel.R", format = "file"),
   tar_target(
     compiled_indicators,
     {
@@ -255,7 +273,7 @@ list(
   ),
 
   tar_target(compiled_indicators_qc_script,
-             "analysis/02.1-compiled_indicators_quality_control.R", format = "file"),
+             "etl/02.1-compiled_indicators_quality_control.R", format = "file"),
   tar_target(compiled_indicators_qc, {
     force(compiled_indicators)
     source_script_env(compiled_indicators_qc_script, db_variables = db_variables)
@@ -263,10 +281,10 @@ list(
   }),
 
   # ==========================================================================
-  # STAGE 4: CTF transformations -- analysis/03*.R
+  # STAGE 4: CTF transformations -- etl/03*.R
   # ==========================================================================
 
-  tar_target(ctf_transformations_script, "analysis/03-ctf_transformations.R", format = "file"),
+  tar_target(ctf_transformations_script, "etl/03-ctf_transformations.R", format = "file"),
   tar_target(ctf_results, {
     force(compiled_indicators)
     source_script_env(
@@ -279,7 +297,7 @@ list(
   tar_target(ctf_static, ctf_results$ctf_static),
   tar_target(ctf_dynamic, ctf_results$ctf_dynamic),
 
-  tar_target(ctf_qc_script, "analysis/03.1-ctf_quality_control.R", format = "file"),
+  tar_target(ctf_qc_script, "etl/03.1-ctf_quality_control.R", format = "file"),
   tar_target(ctf_qc_env, {
     force(ctf_static); force(ctf_dynamic); force(compiled_indicators)
     source_script_env(
@@ -293,12 +311,12 @@ list(
   tar_target(closeness_to_frontier_dynamic, ctf_qc_env$closeness_to_frontier_dynamic),
 
   # ==========================================================================
-  # STAGE 5: indicators map -- analysis/04*.R
+  # STAGE 5: indicators map -- etl/04*.R
   # ==========================================================================
 
   tar_target(worldmap_url_file, "data-raw/input/wb/worldmap_url.txt", format = "file"),
   tar_target(disputedareas_url_file, "data-raw/input/wb/disputedareas_url.txt", format = "file"),
-  tar_target(indicators_map_script, "analysis/04-map_indicators.R", format = "file"),
+  tar_target(indicators_map_script, "etl/04-map_indicators.R", format = "file"),
   tar_target(
     indicators_map,
     {

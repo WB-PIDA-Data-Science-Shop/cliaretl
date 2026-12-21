@@ -25,7 +25,7 @@ The Package is structured to facilitate the ETL process, with the following key 
 ```         
 cliaretl/
 ├── .github/             # GitHub configuration files (e.g., actions, workflows).
-├── analysis/            # Data Transformation and quality control scripts.
+├── etl/                 # Data Transformation and quality control scripts.
 ├── data/                # Clean indicators datasets ready to be Loaded.
 ├── data-raw/            # Data extraction scripts.
 │   ├── input/           # Original raw data (from external sources).

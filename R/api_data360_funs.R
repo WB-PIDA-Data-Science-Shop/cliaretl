@@ -37,138 +37,158 @@ extract_dataset_id <- function(input_id, splitchar = '.') {
   return(input_id)
 }
 
-#' Extract Data from World Bank APIs (Data360 or EFI)
+#' Extract Data from the World Bank Data360 API
 #'
-#' This function retrieves indicator-level data from either the World Bank Data360 API
-#' or the EFI (Enterprise Surveys/EFI Data Catalog) API. It automatically handles pagination
-#' for large datasets (over 1000 records) by fetching data in chunks and combining the
-#' results into a single data frame.
+#' Retrieves observations from the Data360 API, either for specific indicators
+#' or, when `indicator_ids` is `NULL`, for an entire dataset. Results are paged
+#' through automatically.
 #'
 #' @details
-#' - The function constructs a query URL based on the provided `dataset_id`, `indicator_ids`,
-#'   and `source` parameters.
-#' - For `source = "d360"`, the function queries the Data360 API endpoint.
-#' - For `source = "efi"`, it queries the EFI Data Catalog API endpoint.
-#' - If the total number of records exceeds 1000, the function iteratively fetches
-#'   data in batches of 1000 records until all data is retrieved.
-#' - If any API call fails (status code != 200), the function returns an error result.
+#' - Indicators are requested in batches of `batch_size` per call, which keeps
+#'   the number of requests low without making URLs too long.
+#' - Transient server errors are retried up to three times. Any request that
+#'   still fails stops with an error, so a broken pull cannot silently produce
+#'   an incomplete dataset.
+#' - The number of rows downloaded is checked against the count reported by the
+#'   API.
+#' - Columns that are empty for every row are dropped.
 #'
-#' @param dataset_id A character string specifying the dataset ID (e.g., \code{"WDI"}).
-#' @param indicator_ids A character vector of indicator IDs to retrieve (e.g., \code{c("NY.GDP.MKTP.CD")}).
-#' @param source A character string indicating the API source.
-#'        Must be one of \code{"d360"} or \code{"efi"}.
-#' @param verbose Logical; if \code{TRUE}, prints detailed request information
-#'        (including URLs and raw responses for each request).
+#' @param dataset_id A character string with the Data360 database ID
+#'        (e.g. \code{"WB_WDI"}).
+#' @param indicator_ids An optional character vector of indicator IDs
+#'        (e.g. \code{"WB_WDI_NY_GDP_MKTP_CD"}). If \code{NULL} (the default),
+#'        the entire dataset is downloaded.
+#' @param source Kept for backwards compatibility; only \code{"d360"} is
+#'        supported since the EFI API was decommissioned.
+#' @param verbose Logical; if \code{TRUE}, prints each request URL and retry.
+#' @param extra_query Optional named list of additional query filters
+#'        (e.g. \code{list(SECTOR = "S13")}).
+#' @param batch_size Maximum number of indicators per request.
 #'
-#' @return A list of length two:
-#' \describe{
-#'   \item{\code{"SUCCESS"}}{A data frame containing all requested indicator data.}
-#'   \item{\code{"ERROR"}}{An empty data frame if any API request fails.}
-#' }
-#'
-#' @section Error Handling:
-#' - If the initial request fails, an "ERROR" result is returned along with an empty data frame.
-#' - If a chunked request (pagination) fails, the function stops and returns "ERROR".
+#' @return A list of length two: the string \code{"SUCCESS"} and a tibble with
+#'   the requested observations. The list shape is kept for backwards
+#'   compatibility; failures raise an error rather than returning
+#'   \code{"ERROR"}.
 #'
 #' @examples
 #' \dontrun{
-#' # Example: Retrieve GDP data from the WDI dataset using the Data360 API
-#' result <- Extract_data_from_API(
-#'   dataset_id = "WDI",
-#'   indicator_ids = c("NY.GDP.MKTP.CD"),
-#'   source = "d360",
-#'   verbose = TRUE
-#' )
+#' # Specific indicators
+#' gdp <- extract_data_from_api(
+#'   dataset_id = "WB_WDI",
+#'   indicator_ids = "WB_WDI_NY_GDP_MKTP_CD"
+#' )[[2]]
 #'
-#' if (result[[1]] == "SUCCESS") {
-#'   head(result[[2]])
-#' }
+#' # Entire dataset
+#' gtmi <- extract_data_from_api(dataset_id = "WB_GTMI")[[2]]
 #' }
 #'
-#' @seealso
-#' \itemize{
-#'   \item{\code{\link[httr]{GET}} for HTTP GET requests.}
-#'   \item{\code{\link[dplyr]{bind_rows}} for combining the paginated results.}
-#' }
-#'
-#' @import httr
 #' @export
 #'
 extract_data_from_api <- function(dataset_id,
-                                  indicator_ids,
-                                  source,
-                                  verbose = FALSE) {
-
-  # Base URLs (define these beforehand)
-  d360_baseurl <- "https://data360api.worldbank.org/data360/data"
-  efi_baseurl <- "https://datacatalogapi.worldbank.org/dexapps/efi/data"
-
-  if (source == 'd360') {
-    url <- paste0(d360_baseurl, "?DATABASE_ID=", dataset_id,
-                  "&INDICATOR=", paste(indicator_ids, collapse = ","),
-                  "&skip=0")
-  } else {
-    url <- paste0(efi_baseurl, "?datasetId=", dataset_id,
-                  "&indicatorIds=", paste(indicator_ids, collapse = ","),
-                  "&top=0&skip=0")
+                                  indicator_ids = NULL,
+                                  source = "d360",
+                                  verbose = FALSE,
+                                  extra_query = NULL,
+                                  batch_size = 50) {
+  if (source != "d360") {
+    stop(
+      "Only source = \"d360\" is supported: the EFI API was decommissioned.",
+      call. = FALSE
+    )
   }
 
-  print(url)
-  response <- httr::GET(url)
-  print(paste("REQUEST STATUS:", httr::status_code(response)))
-
-  if (httr::status_code(response) == 200) {
-    data <- httr::content(response, as = "parsed", type = "application/json")
-    total_count <- data$count
-
-    if (verbose) {
-      print("REQUEST TEXT:")
-      print(data)
-    }
-
-    all_data <- list()
-
-    if (total_count > 1000) {
-      for (i in seq(0, total_count, by = 1000)) {
-        if (source == 'd360') {
-          fetch_url <- paste0(d360_baseurl, "?DATABASE_ID=", dataset_id,
-                              "&INDICATOR=", paste(indicator_ids, collapse = ","),
-                              "&skip=", i)
-        } else {
-          fetch_url <- paste0(efi_baseurl, "?datasetId=", dataset_id,
-                              "&indicatorIds=", paste(indicator_ids, collapse = ","),
-                              "&top=1000&skip=", i)
-        }
-        response_chunk <- httr::GET(fetch_url)
-
-        if (httr::status_code(response_chunk) == 200) {
-          if (verbose) {
-            print("CHUNK RESPONSE TEXT:")
-            print(httr::content(response_chunk, as = "text"))
-          }
-          data_chunk <- httr::content(response_chunk, as = "parsed", type = "application/json")$value
-          all_data <- append(all_data, data_chunk)
-        } else {
-          print(paste("FAILED TO FETCH DATA, status code:", httr::status_code(response_chunk)))
-          return(list("ERROR", data.frame()))
-        }
-      }
-    } else {
-      data_formatted <- data$value
-      all_data <- data_formatted
-    }
-
-    # Convert list to dataframe
-    APIDataFrame <- dplyr::bind_rows(all_data)
-
-    if ("count" %in% colnames(APIDataFrame)) {
-      APIDataFrame <- dplyr::select(APIDataFrame, -count)
-    }
-
-    return(list("SUCCESS", APIDataFrame))
+  indicator_batches <- if (is.null(indicator_ids)) {
+    list(NULL)
   } else {
-    print(paste("FAILED TO CONNECT TO API, status code:", httr::status_code(response)))
-    print(paste("ERROR MSG:", httr::content(response, as = "text")))
-    return(list("ERROR", data.frame()))
+    indicator_ids <- unique(indicator_ids)
+    split(indicator_ids, ceiling(seq_along(indicator_ids) / batch_size))
   }
+
+  data <- lapply(
+    indicator_batches,
+    \(batch) fetch_data360_pages(dataset_id, batch, extra_query, verbose)
+  ) |>
+    dplyr::bind_rows() |>
+    dplyr::select(dplyr::where(\(column) !all(is.na(column)))) |>
+    tibble::as_tibble()
+
+  list("SUCCESS", data)
+}
+
+#' Download every page of one Data360 query
+#'
+#' @inheritParams extract_data_from_api
+#' @noRd
+fetch_data360_pages <- function(dataset_id, indicator_ids, extra_query, verbose) {
+  query <- c(
+    list(DATABASE_ID = dataset_id),
+    if (!is.null(indicator_ids)) list(INDICATOR = paste(indicator_ids, collapse = ",")),
+    extra_query
+  )
+
+  pages <- list()
+  rows_fetched <- 0
+
+  # The API serves at most 1000 rows per page, so step `skip` by the rows
+  # actually returned rather than assuming a page size.
+  repeat {
+    page <- request_data360_page(c(query, skip = rows_fetched), verbose)
+    page_rows <- NROW(page[["value"]])
+
+    if (rows_fetched == 0) {
+      expected_rows <- page[["count"]]
+    }
+
+    pages <- c(pages, list(page[["value"]]))
+    rows_fetched <- rows_fetched + page_rows
+
+    if (page_rows == 0 || rows_fetched >= expected_rows) {
+      break
+    }
+  }
+
+  if (rows_fetched != expected_rows) {
+    stop(
+      "Data360 reported ", expected_rows, " rows for ", dataset_id,
+      " but ", rows_fetched, " were downloaded.",
+      call. = FALSE
+    )
+  }
+
+  dplyr::bind_rows(pages)
+}
+
+#' Request one page from the Data360 API
+#'
+#' @noRd
+request_data360_page <- function(query, verbose) {
+  url <- httr::modify_url(
+    "https://data360api.worldbank.org/data360/data",
+    query = query
+  )
+
+  if (verbose) {
+    message(url)
+  }
+
+  # Client errors (4xx, e.g. an unknown dataset) will not fix themselves on
+  # retry; server errors and timeouts often do.
+  response <- httr::RETRY(
+    "GET",
+    url,
+    times = 3,
+    terminate_on = 400:499,
+    quiet = !verbose
+  )
+
+  if (httr::http_error(response) ||
+      !grepl("application/json", httr::http_type(response), fixed = TRUE)) {
+    stop(
+      "Data360 request failed (HTTP ", httr::status_code(response), "): ",
+      url,
+      call. = FALSE
+    )
+  }
+
+  jsonlite::fromJSON(httr::content(response, as = "text", encoding = "UTF-8"))
 }

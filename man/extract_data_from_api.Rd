@@ -2,68 +2,66 @@
 % Please edit documentation in R/api_data360_funs.R
 \name{extract_data_from_api}
 \alias{extract_data_from_api}
-\title{Extract Data from World Bank APIs (Data360 or EFI)}
+\title{Extract Data from the World Bank Data360 API}
 \usage{
-extract_data_from_api(dataset_id, indicator_ids, source, verbose = FALSE)
+extract_data_from_api(
+  dataset_id,
+  indicator_ids = NULL,
+  source = "d360",
+  verbose = FALSE,
+  extra_query = NULL,
+  batch_size = 50
+)
 }
 \arguments{
-\item{dataset_id}{A character string specifying the dataset ID (e.g., \code{"WDI"}).}
+\item{dataset_id}{A character string with the Data360 database ID
+(e.g. \code{"WB_WDI"}).}
 
-\item{indicator_ids}{A character vector of indicator IDs to retrieve (e.g., \code{c("NY.GDP.MKTP.CD")}).}
+\item{indicator_ids}{An optional character vector of indicator IDs
+(e.g. \code{"WB_WDI_NY_GDP_MKTP_CD"}). If \code{NULL} (the default),
+the entire dataset is downloaded.}
 
-\item{source}{A character string indicating the API source.
-Must be one of \code{"d360"} or \code{"efi"}.}
+\item{source}{Kept for backwards compatibility; only \code{"d360"} is
+supported since the EFI API was decommissioned.}
 
-\item{verbose}{Logical; if \code{TRUE}, prints detailed request information
-(including URLs and raw responses for each request).}
+\item{verbose}{Logical; if \code{TRUE}, prints each request URL and retry.}
+
+\item{extra_query}{Optional named list of additional query filters
+(e.g. \code{list(SECTOR = "S13")}).}
+
+\item{batch_size}{Maximum number of indicators per request.}
 }
 \value{
-A list of length two:
-\describe{
-  \item{\code{"SUCCESS"}}{A data frame containing all requested indicator data.}
-  \item{\code{"ERROR"}}{An empty data frame if any API request fails.}
-}
+A list of length two: the string \code{"SUCCESS"} and a tibble with
+  the requested observations. The list shape is kept for backwards
+  compatibility; failures raise an error rather than returning
+  \code{"ERROR"}.
 }
 \description{
-This function retrieves indicator-level data from either the World Bank Data360 API
-or the EFI (Enterprise Surveys/EFI Data Catalog) API. It automatically handles pagination
-for large datasets (over 1000 records) by fetching data in chunks and combining the
-results into a single data frame.
+Retrieves observations from the Data360 API, either for specific indicators
+or, when `indicator_ids` is `NULL`, for an entire dataset. Results are paged
+through automatically.
 }
 \details{
-- The function constructs a query URL based on the provided `dataset_id`, `indicator_ids`,
-  and `source` parameters.
-- For `source = "d360"`, the function queries the Data360 API endpoint.
-- For `source = "efi"`, it queries the EFI Data Catalog API endpoint.
-- If the total number of records exceeds 1000, the function iteratively fetches
-  data in batches of 1000 records until all data is retrieved.
-- If any API call fails (status code != 200), the function returns an error result.
+- Indicators are requested in batches of `batch_size` per call, which keeps
+  the number of requests low without making URLs too long.
+- Transient server errors are retried up to three times. Any request that
+  still fails stops with an error, so a broken pull cannot silently produce
+  an incomplete dataset.
+- The number of rows downloaded is checked against the count reported by the
+  API.
+- Columns that are empty for every row are dropped.
 }
-\section{Error Handling}{
-
-- If the initial request fails, an "ERROR" result is returned along with an empty data frame.
-- If a chunked request (pagination) fails, the function stops and returns "ERROR".
-}
-
 \examples{
 \dontrun{
-# Example: Retrieve GDP data from the WDI dataset using the Data360 API
-result <- Extract_data_from_API(
-  dataset_id = "WDI",
-  indicator_ids = c("NY.GDP.MKTP.CD"),
-  source = "d360",
-  verbose = TRUE
-)
+# Specific indicators
+gdp <- extract_data_from_api(
+  dataset_id = "WB_WDI",
+  indicator_ids = "WB_WDI_NY_GDP_MKTP_CD"
+)[[2]]
 
-if (result[[1]] == "SUCCESS") {
-  head(result[[2]])
-}
+# Entire dataset
+gtmi <- extract_data_from_api(dataset_id = "WB_GTMI")[[2]]
 }
 
-}
-\seealso{
-\itemize{
-  \item{\code{\link[httr]{GET}} for HTTP GET requests.}
-  \item{\code{\link[dplyr]{bind_rows}} for combining the paginated results.}
-}
 }

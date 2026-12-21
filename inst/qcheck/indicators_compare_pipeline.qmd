@@ -16,7 +16,7 @@ library(purrr)
 library(flextable)
 library(DT)
 
-source(here("analysis/indicators_compare_pipeline.R"))
+source(here("etl/indicators_compare_pipeline.R"))
 
 ```
 
