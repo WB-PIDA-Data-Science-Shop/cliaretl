@@ -38,6 +38,8 @@ vdem_clean <- vdem_df |>
                   v2juhcind,
                   v2juncind,
                   v2juaccnt,
+                  v2jucomp,    # compliance with the judiciary (Justice Institutions)
+                  v2juhccomp,  # compliance with the high court (Justice Institutions)
                   v2pepwrgen,
                   v2pepwrsoc,
                   v2pepwrses,

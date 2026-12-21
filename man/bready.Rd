@@ -5,7 +5,7 @@
 \alias{bready}
 \title{Business Ready (B-READY) Dataset}
 \format{
-A data frame with 101 rows and 6 columns:
+A data frame with 101 rows and 10 columns:
 \describe{
   \item{country_name}{Country name (character)}
   \item{country_code}{ISO country code (character)}
@@ -13,15 +13,23 @@ A data frame with 101 rows and 6 columns:
   \item{wb_bready_pillar_1}{Score for regulatory framework (numeric)}
   \item{wb_bready_pillar_2}{Score for public services (numeric)}
   \item{wb_bready_pillar_3}{Score for operational efficiency (numeric)}
+  \item{wb_bready_dr_overall}{Dispute Resolution topic score, 0-100; the mean of the three Dispute Resolution pillar scores (numeric)}
+  \item{wb_bready_dr_pillar_1}{Dispute Resolution Pillar 1: quality of regulations for dispute resolution, 0-100 (numeric)}
+  \item{wb_bready_dr_pillar_2}{Dispute Resolution Pillar 2: public services for dispute resolution, 0-100 (numeric)}
+  \item{wb_bready_dr_pillar_3}{Dispute Resolution Pillar 3: ease of resolving a commercial dispute, 0-100 (numeric)}
 }
 }
 \source{
-Internal compilation
+World Bank, Business Ready (B-READY) 2025, pillar and topic scores file
+  (\code{01_B-READY-2025-PILLAR-TOPIC-SCORES.xlsx}).
+  \url{https://www.worldbank.org/content/dam/sites/b-ready/documents/excel/B-READY_ALL_DATA_2025.zip}
 }
 \usage{
 bready
 }
 \description{
-Scores for regulatory framework, public services, and operational efficiency by country.
+Overall B-READY pillar scores for regulatory framework, public services, and
+operational efficiency by country, plus the Dispute Resolution topic scores
+(overall and by pillar) used in the Justice Institutions cluster.
 }
 \keyword{datasets}

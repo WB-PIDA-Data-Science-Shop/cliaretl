@@ -231,8 +231,8 @@
 "wdi_indicators"
 
 #' @title V-Dem Core Indicators, Version 16
-#' @description A country–year panel of 47 core indicators from the Varieties of Democracy (V‑Dem) 2026 release, processed for the CLIAR ETL pipeline.
-#' @format A data frame with 6,219 rows and 49 variables:
+#' @description A country–year panel of 49 core indicators from the Varieties of Democracy (V‑Dem) 2026 release, processed for the CLIAR ETL pipeline.
+#' @format A data frame with 6,219 rows and 51 variables:
 #' \describe{
 #'   \item{country_code}{Three‑letter World Bank3 country code.}
 #'   \item{year}{Calendar year.}
@@ -243,6 +243,8 @@
 #'   \item{vdem_core_v2juhcind}{High court independence (`v2juhcind`).}
 #'   \item{vdem_core_v2juncind}{Lower court independence (`v2juncind`).}
 #'   \item{vdem_core_v2juaccnt}{Judicial accountability (`v2juaccnt`).}
+#'   \item{vdem_core_v2jucomp}{Compliance with the judiciary: how often the government complies with important decisions of courts other than the high court with which it disagrees (`v2jucomp`). Higher values = greater compliance.}
+#'   \item{vdem_core_v2juhccomp}{Compliance with the high court: how often the government complies with important decisions of the high court with which it disagrees (`v2juhccomp`). Higher values = greater compliance.}
 #'   \item{vdem_core_v2pepwrgen}{Power distributed by gender (`v2pepwrgen`).}
 #'   \item{vdem_core_v2pepwrsoc}{Power distributed by social group (`v2pepwrsoc`).}
 #'   \item{vdem_core_v2pepwrses}{Power distributed by socioeconomic position (`v2pepwrses`).}
@@ -790,6 +792,35 @@
 #' @details
 #' The ASPIRE indicators are derived from nationally representative household surveys and harmonized using consistent methodologies across countries. The dataset supports policy analysis, benchmarking, and global monitoring of social protection systems. For more information, see the [World Bank ASPIRE website](https://www.worldbank.org/en/data/datatopics/aspire).
 "aspire"
+
+#' @title ILO Social Protection Coverage (SDG 1.3.1)
+#'
+#' @description
+#' SDG indicator 1.3.1 as published by the ILO: the proportion of the population
+#' covered by at least one social protection benefit. Used as the benchmarked
+#' social protection coverage measure in the Labor and Social Protection
+#' Institutions cluster, replacing ASPIRE coverage.
+#'
+#' @format A data frame with 477 rows and 3 variables:
+#' \describe{
+#'   \item{\code{country_code}}{Character. World Bank three-letter country code (ILO's \code{KOS} recoded to \code{XKX} for Kosovo).}
+#'   \item{\code{year}}{Integer. Reference year of the estimate.}
+#'   \item{\code{ilo_si_cov_benfts}}{Numeric. Proportion of the population covered by at least one social protection benefit (\%), both sexes (ILOSTAT series \code{SDG_0131_SEX_SOC_RT_A}, contingency total; UN SDG series code \code{SI_COV_BENFTS}).}
+#' }
+#'
+#' @details
+#' Effective coverage counts people actively contributing to a social insurance
+#' scheme or receiving contributory or non-contributory benefits, as compiled in
+#' the ILO World Social Protection Database. Estimates follow the World Social
+#' Protection Report cycle, so most countries have two or three observations,
+#' clustered around 2015, 2019 and 2022, rather than an annual series. A small
+#' number of observations are flagged by the ILO as low reliability and are kept.
+#'
+#' @source International Labour Organization, ILOSTAT, SDG indicator 1.3.1.
+#'   \url{https://rplumber.ilo.org/data/indicator/?id=SDG_0131_SEX_SOC_RT_A&format=.csv}
+#' @usage data(ilo_social_protection)
+#' @keywords datasets
+"ilo_social_protection"
 
 #' Fraser Economic Freedom Dataset
 #'
@@ -1478,9 +1509,11 @@
 
 #' Business Ready (B-READY) Dataset
 #'
-#' Scores for regulatory framework, public services, and operational efficiency by country.
+#' Overall B-READY pillar scores for regulatory framework, public services, and
+#' operational efficiency by country, plus the Dispute Resolution topic scores
+#' (overall and by pillar) used in the Justice Institutions cluster.
 #'
-#' @format A data frame with 101 rows and 6 columns:
+#' @format A data frame with 101 rows and 10 columns:
 #' \describe{
 #'   \item{country_name}{Country name (character)}
 #'   \item{country_code}{ISO country code (character)}
@@ -1488,8 +1521,14 @@
 #'   \item{wb_bready_pillar_1}{Score for regulatory framework (numeric)}
 #'   \item{wb_bready_pillar_2}{Score for public services (numeric)}
 #'   \item{wb_bready_pillar_3}{Score for operational efficiency (numeric)}
+#'   \item{wb_bready_dr_overall}{Dispute Resolution topic score, 0-100; the mean of the three Dispute Resolution pillar scores (numeric)}
+#'   \item{wb_bready_dr_pillar_1}{Dispute Resolution Pillar 1: quality of regulations for dispute resolution, 0-100 (numeric)}
+#'   \item{wb_bready_dr_pillar_2}{Dispute Resolution Pillar 2: public services for dispute resolution, 0-100 (numeric)}
+#'   \item{wb_bready_dr_pillar_3}{Dispute Resolution Pillar 3: ease of resolving a commercial dispute, 0-100 (numeric)}
 #' }
-#' @source Internal compilation
+#' @source World Bank, Business Ready (B-READY) 2025, pillar and topic scores file
+#'   (\code{01_B-READY-2025-PILLAR-TOPIC-SCORES.xlsx}).
+#'   \url{https://www.worldbank.org/content/dam/sites/b-ready/documents/excel/B-READY_ALL_DATA_2025.zip}
 "bready"
 
 #' FCV Country Group
@@ -1637,7 +1676,7 @@
 #' "major" or "very severe" obstacle to doing business, i.e. the national
 #' aggregate across firm size, sector, and other survey breakdowns.
 #'
-#' @format A data frame with 470 rows and 10 variables:
+#' @format A data frame with 471 rows and 11 variables:
 #' \describe{
 #'   \item{country_code}{The World Bank World Bank-3166 country code}
 #'   \item{year}{Year}
@@ -1649,6 +1688,7 @@
 #'   \item{wb_es_ic_frm_reg_reg5}{Measures the percentage of firms identifying tax administration as a "major" or "very severe" obstacle}
 #'   \item{wb_es_ic_frm_trd_tr9}{Measures the percentage of firm's identifying customs and trade regulations as a "major" or "very severe" obstacle}
 #'   \item{wb_es_ic_frm_wrkf_wk9}{Measures the percent of firms identifying labor regulations as a "major" or "very severe" obstacle}
+#'   \item{wb_es_ic_frm_wrkf_wk10}{Measures the percent of firms identifying an inadequately educated workforce as a "major" or "very severe" obstacle}
 #' }
 #'
 #' @details
@@ -1662,6 +1702,7 @@
 #'   \item \strong{wb_es_ic_frm_reg_reg5}: Percentage of firms identifying tax administration as a "major" or "very severe" obstacle.
 #'   \item \strong{wb_es_ic_frm_trd_tr9}: Percentage of firms identifying customs and trade regulations as a "major" or "very severe" obstacle.
 #'   \item \strong{wb_es_ic_frm_wrkf_wk9}: Percentage of firms identifying labor regulations as a "major" or "very severe" obstacle.
+#'   \item \strong{wb_es_ic_frm_wrkf_wk10}: Percentage of firms identifying an inadequately educated workforce as a "major" or "very severe" obstacle.
 #' }
 #'
 #' @source World Bank Enterprise Surveys, via World Bank Data 360 (dataset WB_ES).

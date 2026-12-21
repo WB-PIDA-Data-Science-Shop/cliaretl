@@ -21,7 +21,8 @@ es_indicator_map <- c(
   wb_es_ic_frm_reg_bus5    = "WB_ES_T_BUS5",    # firms identifying business licensing/permits as a major constraint
   wb_es_ic_frm_reg_reg5    = "WB_ES_T_REG5",    # firms identifying tax administration as a major constraint
   wb_es_ic_frm_trd_tr9     = "WB_ES_T_TR9",     # firms identifying customs/trade regulations as a major constraint
-  wb_es_ic_frm_wrkf_wk9    = "WB_ES_T_WK9"      # firms identifying labor regulations as a major constraint
+  wb_es_ic_frm_wrkf_wk9    = "WB_ES_T_WK9",     # firms identifying labor regulations as a major constraint
+  wb_es_ic_frm_wrkf_wk10   = "WB_ES_T_WK10"     # firms identifying an inadequately educated workforce as a major constraint
 )
 
 es_raw <- extract_data_from_api(dataset_id = "WB_ES",
@@ -29,10 +30,12 @@ es_raw <- extract_data_from_api(dataset_id = "WB_ES",
                                 indicator_ids = unname(es_indicator_map))[[2]]
 
 wb_enterprise <- es_raw |>
-  # keep only the economy-wide total (drop sector/size/sex/age/urbanisation breakdowns)
+  # keep only the economy-wide total (drop sector/size/other breakdowns).
+  # SEX/AGE/URBANISATION don't apply to ES firm-level indicators; Data 360
+  # codes them "_Z" (not applicable), previously "_T" - accept either.
   filter(
     COMP_BREAKDOWN_1 == "_T", COMP_BREAKDOWN_2 == "_T", COMP_BREAKDOWN_3 == "_T",
-    SEX == "_T", AGE == "_T", URBANISATION == "_T"
+    SEX %in% c("_T", "_Z"), AGE %in% c("_T", "_Z"), URBANISATION %in% c("_T", "_Z")
   ) |>
   mutate(
     OBS_VALUE = as.numeric(OBS_VALUE),

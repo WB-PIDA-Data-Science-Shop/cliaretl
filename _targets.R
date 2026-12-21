@@ -123,6 +123,9 @@ list(
   tar_target(aspire_script, "data-raw/source/aspire.R", format = "file"),
   tar_target(aspire, source_script_env(aspire_script, wb_country_list = wb_country_list)$aspire),
 
+  tar_target(ilo_social_protection_script, "data-raw/source/ilo_social_protection.R", format = "file"),
+  tar_target(ilo_social_protection, source_script_env(ilo_social_protection_script, wb_country_list = wb_country_list)$ilo_social_protection),
+
   # ---- manual-file sources: no live download, human places the file(s) -----
 
   tar_target(fraser_input_file,

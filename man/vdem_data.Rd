@@ -5,7 +5,7 @@
 \alias{vdem_data}
 \title{V-Dem Core Indicators, Version 16}
 \format{
-A data frame with 6,219 rows and 49 variables:
+A data frame with 6,219 rows and 51 variables:
 \describe{
   \item{country_code}{Three‑letter World Bank3 country code.}
   \item{year}{Calendar year.}
@@ -16,6 +16,8 @@ A data frame with 6,219 rows and 49 variables:
   \item{vdem_core_v2juhcind}{High court independence (`v2juhcind`).}
   \item{vdem_core_v2juncind}{Lower court independence (`v2juncind`).}
   \item{vdem_core_v2juaccnt}{Judicial accountability (`v2juaccnt`).}
+  \item{vdem_core_v2jucomp}{Compliance with the judiciary: how often the government complies with important decisions of courts other than the high court with which it disagrees (`v2jucomp`). Higher values = greater compliance.}
+  \item{vdem_core_v2juhccomp}{Compliance with the high court: how often the government complies with important decisions of the high court with which it disagrees (`v2juhccomp`). Higher values = greater compliance.}
   \item{vdem_core_v2pepwrgen}{Power distributed by gender (`v2pepwrgen`).}
   \item{vdem_core_v2pepwrsoc}{Power distributed by social group (`v2pepwrsoc`).}
   \item{vdem_core_v2pepwrses}{Power distributed by socioeconomic position (`v2pepwrses`).}
@@ -65,6 +67,6 @@ Varieties of Democracy (V‑Dem) Institute. 2026. V‑Dem v16 Dataset. \url{http
 vdem_data
 }
 \description{
-A country–year panel of 47 core indicators from the Varieties of Democracy (V‑Dem) 2026 release, processed for the CLIAR ETL pipeline.
+A country–year panel of 49 core indicators from the Varieties of Democracy (V‑Dem) 2026 release, processed for the CLIAR ETL pipeline.
 }
 \keyword{datasets}

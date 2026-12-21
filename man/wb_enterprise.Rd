@@ -5,7 +5,7 @@
 \alias{wb_enterprise}
 \title{Enterprise Surveys — Firm-Reported Constraint Indicators}
 \format{
-A data frame with 470 rows and 10 variables:
+A data frame with 471 rows and 11 variables:
 \describe{
   \item{country_code}{The World Bank World Bank-3166 country code}
   \item{year}{Year}
@@ -17,6 +17,7 @@ A data frame with 470 rows and 10 variables:
   \item{wb_es_ic_frm_reg_reg5}{Measures the percentage of firms identifying tax administration as a "major" or "very severe" obstacle}
   \item{wb_es_ic_frm_trd_tr9}{Measures the percentage of firm's identifying customs and trade regulations as a "major" or "very severe" obstacle}
   \item{wb_es_ic_frm_wrkf_wk9}{Measures the percent of firms identifying labor regulations as a "major" or "very severe" obstacle}
+  \item{wb_es_ic_frm_wrkf_wk10}{Measures the percent of firms identifying an inadequately educated workforce as a "major" or "very severe" obstacle}
 }
 }
 \source{
@@ -43,6 +44,7 @@ Below are the longer descriptions for each variable:
   \item \strong{wb_es_ic_frm_reg_reg5}: Percentage of firms identifying tax administration as a "major" or "very severe" obstacle.
   \item \strong{wb_es_ic_frm_trd_tr9}: Percentage of firms identifying customs and trade regulations as a "major" or "very severe" obstacle.
   \item \strong{wb_es_ic_frm_wrkf_wk9}: Percentage of firms identifying labor regulations as a "major" or "very severe" obstacle.
+  \item \strong{wb_es_ic_frm_wrkf_wk10}: Percentage of firms identifying an inadequately educated workforce as a "major" or "very severe" obstacle.
 }
 }
 \examples{
