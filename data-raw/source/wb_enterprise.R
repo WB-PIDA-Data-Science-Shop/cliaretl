@@ -29,10 +29,9 @@ es_raw <- extract_data_from_api(dataset_id = "WB_ES",
                                 indicator_ids = unname(es_indicator_map))[[2]]
 
 wb_enterprise <- es_raw |>
-  # keep only the economy-wide total (drop sector/size/sex/age/urbanisation breakdowns)
+  # keep only the economy-wide total
   filter(
-    COMP_BREAKDOWN_1 == "_T", COMP_BREAKDOWN_2 == "_T", COMP_BREAKDOWN_3 == "_T",
-    SEX == "_T", AGE == "_T", URBANISATION == "_T"
+    COMP_BREAKDOWN_1 == "_T", COMP_BREAKDOWN_2 == "_T", COMP_BREAKDOWN_3 == "_T"
   ) |>
   mutate(
     OBS_VALUE = as.numeric(OBS_VALUE),

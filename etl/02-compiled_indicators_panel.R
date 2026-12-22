@@ -275,7 +275,7 @@ regional_codes <- c(
   "FCS", "HIC", "HPC", "IBD", "IBT", "IDA", "IDB", "IDX", "LAC", "LCN", "LDC", "LIC",
   "LMY", "LMC", "MEA", "MNA", "NAC", "OED", "OSS", "PRE", "PST", "SAS", "SSA", "SSF",
   "SST", "TEA", "TEC", "TLA", "TMN", "TSA", "TSS", "UMC", "WLD",
-  "DDR", "YMD"
+  "DDR", "YMD", "FCV"
 )
 
 cliar_indicators_clean <- cliar_indicators |>
@@ -341,8 +341,6 @@ cliar_indicators_clean <- cliar_indicators_clean |>
     country_code != "XKX" | row_number() == 1
   ) |>
   ungroup()
-
-
 
 test_that("CLIAR has no duplicate country-year pairs", {
   dup_check <- cliar_indicators_clean |>

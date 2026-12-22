@@ -135,7 +135,7 @@ fcv <- fcv_input |>
   ) |>
   select(-country_name) |>
   left_join(
-    wb_country_income_and_region |> select(country_code, country_name),
+    wb_country_list |> distinct(country_code, country_name),
     by = "country_code"
   ) |>
   transmute(
@@ -165,6 +165,19 @@ wb_country_list |>
   anti_join(
     wb_country_list_original |> distinct(country_code, group_name) |> rename(group = group_name)
   )
+
+# quality control --------------------------------------------------------
+# verify that country codes and names combinations are unique
+wb_country_list |>
+  distinct(country_code, country_name) |>
+  count(country_code) |>
+  filter(n > 1)
+
+
+wb_income_and_region |>
+  distinct(country_code, country_name) |>
+  count(country_code) |>
+  filter(n > 1)
 
 # add metadata ------------------------------------------------------------
 

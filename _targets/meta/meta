@@ -13,7 +13,6 @@ scorecard_vars_file|stem|a371f09132bc239e|67b0fd0dfaf9d01d|2c530c1562a7fbd1|-189
 sgi_script|stem|0a43c758b4181b1b|1661ca5db219337d|2c530c1562a7fbd1|1264924307|data-raw/source/sgi.R|t20734.5631875662s|s2720b|2720|file|local|vector|||33.47||
 country_list_script|stem|ee548fcd2fc94f4e|1767c9eb9060cc3c|2c530c1562a7fbd1|-2040025668|data-raw/source/country_list.R|t20805.7343160912s|s5656b|5656|file|local|vector|||0||
 db_variables_prev_file|stem|124b273e83a9ffef|c780f5a84ea5bbf8|eb0d019a294daf61|-2011834815|data-raw/input/cliar/db_variables/db_variables_2025.rds|t20669.653403543s|s321902b|321902|file|local|vector|||0||
-update_metadata_script|stem|aaeaf4dd5bf02962|2b15004088f4646c|2c530c1562a7fbd1|1019938625|etl/00-update_metadata.R|t20805.9434733774s|s7608b|7608|file|local|vector|||0||
 indicators_map_script|stem|c22a90d0bc2ae99d|1d4d88439da9ca26|2c530c1562a7fbd1|-905837556|etl/04-map_indicators.R|t20734.5631842011s|s5945b|5945|file|local|vector|||0||
 fraser_input_file|stem|1b528c532b6aaa19|e00e077d92418787|2c530c1562a7fbd1|-767953230|data-raw/input/fraser/efotw-2024-master-index-data-for-researchers-iso.xlsx|t20390.7983136733s|s5058452b|5058452|file|local|vector|||0||
 fraser_script|stem|9e61049a06db6138|4eca6ea5a304390e|2c530c1562a7fbd1|-2133433074|data-raw/source/fraser.R|t20734.5631869726s|s2431b|2431|file|local|vector|||0||
@@ -32,7 +31,6 @@ worldmap_url_file|stem|839a64604bb8aa11|68729895642ae818|2c530c1562a7fbd1|953885
 freedom_house_script|stem|79545b34833017bb|eb61f52363fcf937|2c530c1562a7fbd1|924575275|data-raw/source/freedom_house.R|t20734.5631870536s|s2425b|2425|file|local|vector|||0||
 wjp_script|stem|6f8116293bbaff02|8b5b0a9ff43195a8|2c530c1562a7fbd1|1419871521|data-raw/source/wjp.R|t20798.6238650587s|s2411b|2411|file|local|vector|||0||
 heritage_script|stem|d7d3af5b61e35f9c|a72e797e17e15114|2c530c1562a7fbd1|329696353|data-raw/source/heritage.R|t20798.6238643676s|s4304b|4304|file|local|vector|||0||
-compiled_indicators_script|stem|965d8b022fae5e79|5da0e6ba1f3f84d3|2c530c1562a7fbd1|1298804645|etl/02-compiled_indicators_panel.R|t20798.6238633743s|s14413b|14413|file|local|vector|||0||
 spi_script|stem|346cddbd0182f921|75c0d3e2b16a6c79|2c530c1562a7fbd1|1295256397|data-raw/source/spi.R|t20734.5631876165s|s2252b|2252|file|local|vector|||13.83||
 pefa_legacy_file|stem|af0aa3663d56363c|484d8bb72ee52543|2c530c1562a7fbd1|-2120788459|data-raw/input/pefa_assessments/assessments_1730149268.csv|t20390.798315326s|s31997b|31997|file|local|vector|||0||
 wb_wdi_script|stem|31a472acecf07280|d78c743fe61bfe3a|2c530c1562a7fbd1|1442398709|data-raw/source/wb_wdi.R|t20734.5706419703s|s15395b|15395|file|local|vector|||17.22||
@@ -40,7 +38,6 @@ extraction_qc_script|stem|cd585cd303f186f0|74834c082c4a2ffb|2c530c1562a7fbd1|130
 obs_script|stem|30da97807fbf1df7|ac7b95b9e73908b3|2c530c1562a7fbd1|-700081009|data-raw/source/obs.R|t20798.6238645535s|s2277b|2277|file|local|vector|||0||
 bready_script|stem|5cbd9a5a899b0bc5|f09ca86e7cc8365b|2c530c1562a7fbd1|-547046009|data-raw/source/bready.R|t20798.6238641238s|s1195b|1195|file|local|vector|||0||
 budget_execution_script|stem|b73afc15db80b657|83bf14a0235740a2|2c530c1562a7fbd1|-1396631996|data-raw/source/budget_execution.R|t20669.5985339736s|s493b|493|file|local|vector|||0||
-wb_enterprise_script|stem|6bc31caaf5f601d7|5889419cc86bfce5|2c530c1562a7fbd1|-1204917961|data-raw/source/wb_enterprise.R|t20734.563188176s|s2966b|2966|file|local|vector|||0.02||
 pefa_assessments_script|stem|c4642aa66a62b328|07acc4e053e4116a|2c530c1562a7fbd1|-1480786696|data-raw/source/pefa_assessments.R|t20798.6238646359s|s3053b|3053|file|local|vector|||0||
 db_variables_xlsx_file|stem|31f9a1f042028579|f62aaa8c9e4a49ab|2c530c1562a7fbd1|567924707|data-raw/input/cliar/db_variables.xlsx|t20395.7965172078s|s90488b|90488|file|local|vector|||0||
 romelli_script|stem|999df6811e921160|c9d7c4977a4e3279|2c530c1562a7fbd1|2008016034|data-raw/source/romelli.R|t20734.5631875315s|s1207b|1207|file|local|vector|||0||
@@ -56,7 +53,6 @@ gsod_script|stem|a02ec14576a4333d|12bc4c7f0146dcd9|2c530c1562a7fbd1|-1948623813|
 credit_rating_script|stem|0539727e7e6414fe|2156220089b246ad|2c530c1562a7fbd1|-734427878|data-raw/source/credit_rating.R|t20806.6285196873s|s735b|735|file|local|vector|||24.31||
 credit_rating|stem|fe5a3c12721e5054|520de66a6d39fed3|708ad541f33d464b|-770936228||t20806.6297745141s|s1308b|1308|rds|local|vector|||1.42||
 country_list_env|stem|ea8d84145f0d48db|0fb78d0d03895c64|c81b0d8dfa63d1d2|887223380||t20806.6298413474s|s15944b|15944|rds|local|vector|||5.62||
-db_variables_updated_file|stem|d73e61e2fec088c2|a279b97b0c9fe013|7a6afe3e6e2db720|1576923689|C:/Users/wb438023/github/cliaretl/data-raw/output/db_variables_2026_updated.rds|t20806.6299171976s|s321062b|321062|file|local|vector|||6.49||
 fcv|stem|5232a6fbc8d62991|db226c99e1b53b15|3a88dca8b10f5990|-982359318||t20806.6299213914s|s895b|895|rds|local|vector|||0.27||
 pmr|stem|9028e8edace2a225|90049792989db2a0|99ad368b06f235ae|-1016253770||t20806.629982981s|s3509b|3509|rds|local|vector|||5.22||
 bready|stem|2347eebe1df27204|abdcfe638516df69|8eacef23f537ec76|-1645194804||t20806.6327003585s|s4014b|4014|rds|local|vector|||1.02||
@@ -71,7 +67,6 @@ fraser|stem|61e0b84f7eb323b0|7fd9409d42e80714|8251f87c31c3dc9c|22977177||t20806.
 aspire|stem|215a5d2640cfa060|e22b2b70f37cc03d|90e7a341fe02938f|-1275481228||t20806.6332635915s|s10233b|10233|rds|local|vector|||42.72||
 d360_efi_api_script|stem|c1e9397d37b441bd|268d87887c0da628|2c530c1562a7fbd1|-1460765905|data-raw/source/d360_efi_api.R|t20806.6646886695s|s14054b|14054|file|local|vector|||28.75||
 d360_efi_data|stem|50dbd70fe4a167d8|3283957e1d742cfd|3d06a3df1c8677e0|838666272||t20808.7300046507s|s1254865b|1254865|rds|local|vector|||235.2||
-ref_year|object|be7158fb2a3aa7d6
 debt_transparency_input_files|stem|dbcf8d0174a370cc|9805d713a441c8e6|2c530c1562a7fbd1|-928275778|C:/Users/wb438023/github/cliaretl/data-raw/input/debt_transparency/debt_report_data_2020.csv*C:/Users/wb438023/github/cliaretl/data-raw/input/debt_transparency/debt_report_data_2021.csv*C:/Users/wb438023/github/cliaretl/data-raw/input/debt_transparency/debt_report_data_2022.csv*C:/Users/wb438023/github/cliaretl/data-raw/input/debt_transparency/debt_report_data_2023.csv*C:/Users/wb438023/github/cliaretl/data-raw/input/debt_transparency/debt_report_data_2024.csv|t20663.7987268519s|s1060702b|1060702|file|local|vector|||0.01||
 debt_transparency|stem|c91f2b76c9a2d6b5|82a65225bbd4a054|2db4e05dbe3006f1|855679346||t20808.8236476985s|s1979b|1979|rds|local|vector|||3.33||
 epl|stem|81bdec81435de2b9|a6061079e0d76399|b1f7dee306f72bef|752882032||t20808.8236661635s|s1876b|1876|rds|local|vector|||1.47||
@@ -86,12 +81,17 @@ labor_income|stem|8ad9f1f4bce79d13|875827ca809a1633|a9c866ef04cdd5cb|983350492||
 obs|stem|ac127907ca46aa27|e3198b0f55110427|4e024219711a33a1|-2100081794||t20808.8249368353s|s4152b|4152|rds|local|vector|||2.69||
 press_freedom|stem|03cb0426d008e13e|e34001e6747fd64d|1eafce62472bd58f|-1141498670||t20808.8250597731s|s17788b|17788|rds|local|vector|||10.55||
 spi|stem|69627500ce69b848|a14bb78e3f87a688|7e4dea3902c37985|-1890243155||t20808.8262257435s|s8665b|8665|rds|local|vector|||100.67||
-wb_enterprise|stem|a6059cabc85a1eec|beb4222ed82e1f92|66d176878db786a2|1746883969||t20808.8277842526s|s273b|273|rds|local|vector|||134.6||
-extraction_env|stem|1c986fc645fe8482|96aee1a48a2d01e3|ec8b7546a83b5521|1316475230||t20808.8279243715s|s5862021b|5862021|rds|local|vector|||11|24 dictionary variable(s) are not in any lazyloaded dataset: ! bs_bti_q15_1 ! rise_ee_1 ! rise_ee_2 ! rise_ee_3 ! rise_ee_4 ! rise_ee_4_3 ! rise_ee_5 ! rise_ee_6 ! rise_ee_7 ! rise_ee_8 ! rise_ee_9 ! rise_re_1 ! rise_re_2 ! rise_re_3 ! rise_re_4 ! rise_re_7 ! wb_es_ic_frm_corr_corr11 ! wb_es_ic_frm_corr_crime9 ! wb_es_ic_frm_infra_in12 ! wb_es_ic_frm_obs_obst1 ! wb_es_ic_frm_reg_bus5 ! wb_es_ic_frm_reg_reg5 ! wb_es_ic_frm_trd_tr9 ! wb_es_ic_frm_wrkf_wk9|
 extraction_qc|stem|935aa98753dc9a1a|edd3aa7fe5796f30|47a9c35cf679b6ea|-1319848527||t20808.8310074487s|s48b|48|rds|local|vector|||266.12||
-family_order|stem|8538606ae5a10eb8|4800440a5c8930a2|23dd0d349de7e2d8|-277103891||t20808.8310156633s|s508b|508|rds|local|vector|||0||
-db_variables|stem|e7c3992cbc1ea92f|93b3da44bc345102|23dd0d349de7e2d8|1911806739||t20808.8310193281s|s68672b|68672|rds|local|vector|||0||
-db_variables_final|stem|3d8e4fa6cc45dbfc|e1a13ac18efc81f1|23dd0d349de7e2d8|1282726667||t20808.8310233225s|s69466b|69466|rds|local|vector|||0||
-gsod|stem|f6f6d1442212c1d8|b73841f495daf011|5841f192f3b5b377|-1512527825||t20808.8311806384s|s15143b|15143|rds|local|vector|||13.48||
-wjp|stem|97748e0cc60cd926|0d6e0257b4d56271|f7b4503880b071d7|-2127408780||t20808.8312066806s|s241081b|241081|rds|local|vector|||2.11||
-compiled_indicators|stem|b3eaf46eeab24ed2|784967b39bd6c1fb|f9c03c7aa3c38575|1370470920|C:/Users/wb559885/github/cliaretl/inst/extdata/compiled_indicators.rds|t20776.8071400308s||4821306|file|local|vector|||61.58|Detected an unexpected many-to-many relationship between `x` and `y`. ℹ Row 7751 of `x` matches multiple rows in `y`. ℹ Row 164 of `y` matches multiple rows in `x`. ℹ If a many-to-many relationship is expected, set `relationship =   'many-to-many'` to silence this warning.|Test failed with 1 failure and 0 successes.
+update_metadata_script|stem|afde68d599a43f47|2b15004088f4646c|2c530c1562a7fbd1|1019938625|etl/00-update_metadata.R|t20808.9175165927s|s7762b|7762|file|local|vector|||15.69||
+db_variables_updated_file|stem|1b4cb3328a817e9e|a279b97b0c9fe013|df8e97930067382b|1576923689|C:/Users/wb438023/github/cliaretl/data-raw/output/db_variables_2026_updated.rds|t20808.9193516512s|s320535b|320535|file|local|vector|||9.11||
+extraction_env|stem|1b6316b88317a5a2|96aee1a48a2d01e3|e179d77f7622d744|1316475230||t20808.9195029048s|s5861744b|5861744|rds|local|vector|||10.77|23 dictionary variable(s) are not in any lazyloaded dataset: ! rise_ee_1 ! rise_ee_2 ! rise_ee_3 ! rise_ee_4 ! rise_ee_4_3 ! rise_ee_5 ! rise_ee_6 ! rise_ee_7 ! rise_ee_8 ! rise_ee_9 ! rise_re_1 ! rise_re_2 ! rise_re_3 ! rise_re_4 ! rise_re_7 ! wb_es_ic_frm_corr_corr11 ! wb_es_ic_frm_corr_crime9 ! wb_es_ic_frm_infra_in12 ! wb_es_ic_frm_obs_obst1 ! wb_es_ic_frm_reg_bus5 ! wb_es_ic_frm_reg_reg5 ! wb_es_ic_frm_trd_tr9 ! wb_es_ic_frm_wrkf_wk9|
+family_order|stem|8538606ae5a10eb8|4800440a5c8930a2|c91c35b9fa69ea0d|-277103891||t20808.9195160281s|s508b|508|rds|local|vector|||0||
+db_variables|stem|1e00888d158924c9|93b3da44bc345102|c91c35b9fa69ea0d|1911806739||t20808.9195196029s|s68543b|68543|rds|local|vector|||0||
+db_variables_final|stem|2a670dc121674a71|e1a13ac18efc81f1|c91c35b9fa69ea0d|1282726667||t20808.9195359433s|s69390b|69390|rds|local|vector|||0||
+gsod|stem|f6f6d1442212c1d8|b73841f495daf011|e6030b0818c968d1|-1512527825||t20808.9197355209s|s15143b|15143|rds|local|vector|||17.08||
+wjp|stem|97748e0cc60cd926|0d6e0257b4d56271|5246b7dad8bfcb89|-2127408780||t20808.919750741s|s241081b|241081|rds|local|vector|||1.22||
+wb_enterprise_script|stem|2ca0af0b0a787601|5889419cc86bfce5|2c530c1562a7fbd1|-1204917961|data-raw/source/wb_enterprise.R|t20809.6759928832s|s2862b|2862|file|local|vector|||29.24||
+wb_enterprise|stem|5032896d39deb32a|beb4222ed82e1f92|6ff7eadf626f4237|1746883969||t20809.6788956623s|s28680b|28680|rds|local|vector|||172.14||
+ref_year|object|be7158fb2a3aa7d6
+compiled_indicators_script|stem|06180deb9908adbc|5da0e6ba1f3f84d3|2c530c1562a7fbd1|1298804645|etl/02-compiled_indicators_panel.R|t20809.6987111459s|s14420b|14420|file|local|vector|||22.21||
+compiled_indicators|stem|b3eaf46eeab24ed2|784967b39bd6c1fb|15436bd2868819df|1370470920|C:/Users/wb559885/github/cliaretl/inst/extdata/compiled_indicators.rds|t20776.8071400308s||4821306|file|local|vector|||16.09|Detected an unexpected many-to-many relationship between `x` and `y`. ℹ Row 7751 of `x` matches multiple rows in `y`. ℹ Row 164 of `y` matches multiple rows in `x`. ℹ If a many-to-many relationship is expected, set `relationship =   'many-to-many'` to silence this warning.|Test failed with 1 failure and 0 successes.
