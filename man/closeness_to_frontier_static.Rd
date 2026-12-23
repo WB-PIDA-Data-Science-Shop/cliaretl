@@ -5,7 +5,7 @@
 \alias{closeness_to_frontier_static}
 \title{Static CTF scores (5-year window, rescaled 0–1)}
 \format{
-A data frame with 233 rows and 178 variables:
+A data frame with 234 rows and 177 variables:
 \describe{
   \item{country_code}{ISO3 economy code or aggregate code.}
   \item{country_name}{Economy/aggregate name.}
@@ -13,199 +13,198 @@ A data frame with 233 rows and 178 variables:
   \item{region}{World Bank region.}
   \item{country_group}{Indicator for regional/aggregate rows (1 = aggregate, 0 = country).}
 
-  \item{bs_bti_q12_1}{BTI: party system stability/capacity (Q12.1), rescaled.}
-  \item{bs_bti_q15_1}{BTI: anti-corruption policy (Q15.1), rescaled.}
-  \item{bs_bti_q2_1}{BTI: state identity (Q2.1), rescaled.}
-  \item{bs_bti_q2_3}{BTI: basic administration (Q2.3), rescaled.}
-  \item{bs_bti_q3_1}{BTI: free and fair elections (Q3.1), rescaled.}
-  \item{bs_bti_q3_2}{BTI: effective power to govern (Q3.2), rescaled.}
-  \item{bs_bti_q7_2}{BTI: policy learning/coordination (Q7.2), rescaled.}
-  \item{bs_bti_q8_2}{BTI: resource efficiency (Q8.2), rescaled.}
-  \item{bs_bti_si}{BTI: Democracy Status index (Political Institutions family), rescaled.}
+  \item{bs_bti_q12_1}{BTI Q12.1: Environmental policy, rescaled.}
+  \item{bs_bti_q2_1}{BTI Q2.1: Free and fair elections, rescaled.}
+  \item{bs_bti_q2_3}{BTI Q2.3: Association and assembly rights, rescaled.}
+  \item{bs_bti_q3_1}{BTI Q3.1: Separation of powers, rescaled.}
+  \item{bs_bti_q3_2}{BTI Q3.2: Independent judiciary, rescaled.}
+  \item{bs_bti_q7_2}{BTI Q7.2: Competition policy, rescaled.}
+  \item{bs_bti_q8_2}{BTI Q8.2: Fiscal stability, rescaled.}
+  \item{bs_bti_si}{BTI: Democracy status, rescaled.}
 
-  \item{fh_fiw_cl_rating}{Freedom House: Civil Liberties (reversed & rescaled where applicable).}
-  \item{fh_fiw_pr_rating}{Freedom House: Political Rights (reversed & rescaled where applicable).}
+  \item{fh_fiw_cl_rating}{Freedom House: Civil liberties, rescaled.}
+  \item{fh_fiw_pr_rating}{Freedom House: Political rights, rescaled.}
 
-  \item{ibp_obs_obi}{Open Budget Index (IBP/OBI), rescaled.}
+  \item{ibp_obs_obi}{Open Budget Survey: Open budget index, rescaled.}
 
-  \item{idea_gsod_v_21_05}{IDEA Global State of Democracy: representative government sub-index (v21.05), rescaled.}
-  \item{idea_gsod_v_22_16}{IDEA Global State of Democracy: impartial administration sub-index (v22.16), rescaled.}
+  \item{idea_gsod_v_21_05}{Global State of Democracy: Fair trial, rescaled.}
+  \item{idea_gsod_v_22_16}{Global State of Democracy: Workers' rights index, rescaled.}
 
-  \item{oecd_epl_regular}{OECD EPL: protection of regular contracts (0–6 original, reversed & rescaled).}
-  \item{oecd_epl_temporary}{OECD EPL: protection of temporary contracts (0–6 original, reversed & rescaled).}
-  \item{oecd_pmr_2018_1_3}{OECD PMR 2018: simplification and evaluation of regulations (1.3), reversed & rescaled.}
-  \item{oecd_pmr_2018_1_4}{OECD PMR 2018: administrative burdens on start-ups (1.4), reversed & rescaled.}
-  \item{oecd_pmr_2018_2_1}{OECD PMR 2018: barriers to domestic/foreign entry (2.1), reversed & rescaled.}
-  \item{oecd_pmr_2018_2_2_1}{OECD PMR 2018: involvement in business operations in services sectors, reversed & rescaled.}
-  \item{oecd_pmr_2018_2_2_2}{OECD PMR 2018: involvement in business operations in network sectors, reversed & rescaled.}
+  \item{oecd_epl_regular}{OECD: Employment protection, regular, rescaled.}
+  \item{oecd_epl_temporary}{OECD: Employment protection, temp., rescaled.}
+  \item{oecd_pmr_2018_1_3}{OECD PMR: Direct control over business enterprises, rescaled.}
+  \item{oecd_pmr_2018_1_4}{OECD PMR: Governance of state-owned enterprises, rescaled.}
+  \item{oecd_pmr_2018_2_1}{OECD PMR: Price controls, rescaled.}
+  \item{oecd_pmr_2018_2_2_1}{OECD PMR: Involvement in business operations in network sectors, rescaled.}
+  \item{oecd_pmr_2018_2_2_2}{OECD PMR: Involvement in business operations in services sectors, rescaled.}
 
-  \item{rise_ee_1}{RISE: education system enabling environment – dimension 1, rescaled.}
-  \item{rise_ee_2}{RISE: enabling environment – dimension 2, rescaled.}
-  \item{rise_ee_3}{RISE: enabling environment – dimension 3, rescaled.}
-  \item{rise_ee_4}{RISE: enabling environment – dimension 4, rescaled.}
-  \item{rise_ee_4_3}{RISE: enabling environment – sub-indicator 4.3, rescaled.}
-  \item{rise_ee_5}{RISE: enabling environment – dimension 5, rescaled.}
-  \item{rise_ee_6}{RISE: enabling environment – dimension 6, rescaled.}
-  \item{rise_ee_7}{RISE: enabling environment – dimension 7, rescaled.}
-  \item{rise_ee_8}{RISE: enabling environment – dimension 8, rescaled.}
-  \item{rise_ee_9}{RISE: enabling environment – dimension 9, rescaled.}
-  \item{rise_re_1}{RISE: regulatory environment – dimension 1, rescaled.}
-  \item{rise_re_2}{RISE: regulatory environment – dimension 2, rescaled.}
-  \item{rise_re_3}{RISE: regulatory environment – dimension 3, rescaled.}
-  \item{rise_re_4}{RISE: regulatory environment – dimension 4, rescaled.}
-  \item{rise_re_7}{RISE: regulatory environment – dimension 7, rescaled.}
+  \item{rise_ee_1}{RISE: National energy efficiency planning, rescaled.}
+  \item{rise_ee_2}{RISE: Energy efficiency entities, rescaled.}
+  \item{rise_ee_3}{RISE: Incentives and mandates: industrial and commercial end users, rescaled.}
+  \item{rise_ee_4}{RISE: Incentives and mandates: public sector, rescaled.}
+  \item{rise_ee_4_3}{RISE: Public procurement of energy efficiency products, rescaled.}
+  \item{rise_ee_5}{RISE: Incentives and mandates: energy utility programs, rescaled.}
+  \item{rise_ee_6}{RISE: Financing mechanisms for energy efficiency, rescaled.}
+  \item{rise_ee_7}{RISE: Minimum energy efficiency performance standards, rescaled.}
+  \item{rise_ee_8}{RISE: Energy labeling systems, rescaled.}
+  \item{rise_ee_9}{RISE: Building energy codes, rescaled.}
+  \item{rise_re_1}{RISE: Legal framework for renewable energy, rescaled.}
+  \item{rise_re_2}{RISE: Planning for renewable energy expansion, rescaled.}
+  \item{rise_re_3}{RISE: Incentives and regulatory support for renewable energy, rescaled.}
+  \item{rise_re_4}{RISE: Attributes of financial and regulatory incentives, rescaled.}
+  \item{rise_re_7}{RISE: Carbon pricing and monitoring, rescaled.}
 
-  \item{rwb_pfi_index}{Reporters Without Borders: Press Freedom Index (reversed & rescaled).}
+  \item{rwb_pfi_index}{Press Freedom Index: Press freedom index, rescaled.}
 
-  \item{wb_spi_census_and_survey_index}{World Bank Statistical Performance: census/survey component, rescaled.}
-  \item{wb_spi_std_and_methods}{World Bank Statistical Performance: standards & methods, rescaled.}
+  \item{wb_spi_census_and_survey_index}{SPI: Censuses and surveys, rescaled.}
+  \item{wb_spi_std_and_methods}{SPI: Standards and methods, rescaled.}
 
-  \item{vdem_core_v2cacamps}{V-Dem: clean elections – campaign environment, rescaled.}
-  \item{vdem_core_v2clacfree}{V-Dem: academic freedom, rescaled.}
-  \item{vdem_core_v2clacjstm}{V-Dem: access to justice for men, rescaled.}
-  \item{vdem_core_v2clacjstw}{V-Dem: access to justice for women, rescaled.}
-  \item{vdem_core_v2cldiscm}{V-Dem: freedom from discrimination (men), rescaled.}
-  \item{vdem_core_v2cldiscw}{V-Dem: freedom from discrimination (women), rescaled.}
-  \item{vdem_core_v2clrspct}{V-Dem: respect for civil liberties, rescaled.}
-  \item{vdem_core_v2cseeorgs}{V-Dem: CSO entry/operation, rescaled.}
-  \item{vdem_core_v2csreprss}{V-Dem: CSO repression (reversed & rescaled).}
-  \item{vdem_core_v2dlengage}{V-Dem: direct popular vote engagement, rescaled.}
-  \item{vdem_core_v2juaccnt}{V-Dem: judicial accountability, rescaled.}
-  \item{vdem_core_v2juhcind}{V-Dem: high court independence, rescaled.}
-  \item{vdem_core_v2juncind}{V-Dem: lower court independence, rescaled.}
-  \item{vdem_core_v2lgcrrpt}{V-Dem: local government corruption (reversed & rescaled).}
-  \item{vdem_core_v2lgqugen}{V-Dem: local government quality (expert rating), rescaled.}
-  \item{vdem_core_v2peapsecon}{V-Dem: political equality – socioeconomic, rescaled.}
-  \item{vdem_core_v2peapsgen}{V-Dem: political equality – general, rescaled.}
-  \item{vdem_core_v2peapspol}{V-Dem: political equality – political power, rescaled.}
-  \item{vdem_core_v2peasjpol}{V-Dem: political equality – social justice in policy, rescaled.}
-  \item{vdem_core_v2peasjsoecon}{V-Dem: political equality – state/economic policy, rescaled.}
-  \item{vdem_core_v2pepwrgen}{V-Dem: power distributed by gender, rescaled.}
-  \item{vdem_core_v2pepwrses}{V-Dem: power distributed by socioeconomic position, rescaled.}
-  \item{vdem_core_v2pepwrsoc}{V-Dem: power distributed by social group, rescaled.}
-  \item{vdem_core_v2stcritrecadm}{V-Dem: state capacity – critical resources in administration, rescaled.}
-  \item{vdem_core_v2x_cspart}{V-Dem: civil society participation index, rescaled.}
-  \item{vdem_core_v2x_execorr}{V-Dem: executive corruption index (reversed & rescaled).}
-  \item{vdem_core_v2x_gender}{V-Dem: gender equality index, rescaled.}
-  \item{vdem_core_v2x_pubcorr}{V-Dem: public sector corruption (reversed & rescaled).}
-  \item{vdem_core_v2xcl_prpty}{V-Dem: property rights for civil liberties, rescaled.}
-  \item{vdem_core_v2xlg_legcon}{V-Dem: legislative constraints on executive, rescaled.}
+  \item{vdem_core_v2cacamps}{V-Dem: Political polarization, rescaled.}
+  \item{vdem_core_v2clacfree}{V-Dem: Freedom of academic and cultural expression, rescaled.}
+  \item{vdem_core_v2clacjstm}{V-Dem: Access to justice for men, rescaled.}
+  \item{vdem_core_v2clacjstw}{V-Dem: Access to justice for women, rescaled.}
+  \item{vdem_core_v2cldiscm}{V-Dem: Freedom of discussion for men, rescaled.}
+  \item{vdem_core_v2cldiscw}{V-Dem: Freedom of discussion for women, rescaled.}
+  \item{vdem_core_v2clrspct}{V-Dem: Rigorous and impartial public administration, rescaled.}
+  \item{vdem_core_v2cseeorgs}{V-Dem: CSO entry and exit, rescaled.}
+  \item{vdem_core_v2csreprss}{V-Dem: CSO repression, rescaled.}
+  \item{vdem_core_v2dlengage}{V-Dem: Engaged society, rescaled.}
+  \item{vdem_core_v2juaccnt}{V-Dem: Judicial accountability, rescaled.}
+  \item{vdem_core_v2juhcind}{V-Dem: High court independence, rescaled.}
+  \item{vdem_core_v2juncind}{V-Dem: Lower court independence, rescaled.}
+  \item{vdem_core_v2lgcrrpt}{V-Dem: Legislative corruption, rescaled.}
+  \item{vdem_core_v2lgqugen}{V-Dem: Lower chamber gender quota, rescaled.}
+  \item{vdem_core_v2peapsecon}{V-Dem: Access to public services distributed by socio-economic position, rescaled.}
+  \item{vdem_core_v2peapsgen}{V-Dem: Access to public services distributed by gender, rescaled.}
+  \item{vdem_core_v2peapspol}{V-Dem: Access to public services distributed by political group, rescaled.}
+  \item{vdem_core_v2peasjpol}{V-Dem: Access to state jobs by political group, rescaled.}
+  \item{vdem_core_v2peasjsoecon}{V-Dem: Access to state jobs by socio-economic position, rescaled.}
+  \item{vdem_core_v2pepwrgen}{V-Dem: Power distributed by gender, rescaled.}
+  \item{vdem_core_v2pepwrses}{V-Dem: Power distributed by socio-economic position, rescaled.}
+  \item{vdem_core_v2pepwrsoc}{V-Dem: Power distributed by social group, rescaled.}
+  \item{vdem_core_v2stcritrecadm}{V-Dem: Criteria for appointment decisions in the state administration, rescaled.}
+  \item{vdem_core_v2x_cspart}{V-Dem: Civil society participation, rescaled.}
+  \item{vdem_core_v2x_execorr}{V-Dem: Executive corruption, rescaled.}
+  \item{vdem_core_v2x_gender}{V-Dem: Women political empowerment index, rescaled.}
+  \item{vdem_core_v2x_pubcorr}{V-Dem: Public sector corruption, rescaled.}
+  \item{vdem_core_v2xcl_prpty}{V-Dem: Property rights, rescaled.}
+  \item{vdem_core_v2xlg_legcon}{V-Dem: Legislative constraints on the executive index, rescaled.}
 
-  \item{wb_aspire_adequacy_benefits}{ASPIRE: adequacy of social assistance benefits, rescaled.}
-  \item{wb_aspire_coverage}{ASPIRE: coverage of social assistance, rescaled.}
+  \item{wb_aspire_adequacy_benefits}{ASPIRE: Adequacy of social protection benefits, rescaled.}
+  \item{wb_aspire_coverage}{ASPIRE: Social protection coverage, rescaled.}
 
-  \item{wb_bready_pillar_1}{B-READY Pillar 1: regulatory framework, rescaled.}
-  \item{wb_bready_pillar_2}{B-READY Pillar 2: public services, rescaled.}
-  \item{wb_bready_pillar_3}{B-READY Pillar 3: operational efficiency, rescaled.}
+  \item{wb_bready_pillar_1}{Business Ready: B-READY pillar 1: regulatory framework, rescaled.}
+  \item{wb_bready_pillar_2}{Business Ready: B-READY pillar 2: public services, rescaled.}
+  \item{wb_bready_pillar_3}{Business Ready: B-READY pillar 3: operational efficiency, rescaled.}
 
-  \item{wb_csc_eg_elc_accs_zs}{World Bank Country Scorecard: \% of population with access to electricity.}
-  \item{wb_csc_en_clm_vuln}{World Bank Country Scorecard: climate vulnerability index.}
-  \item{wb_csc_er_ptd_totl_zs}{World Bank Country Scorecard: terrestrial & marine protected areas (\% of total territorial area).}
-  \item{wb_csc_fi_deb_risk}{World Bank Country Scorecard: debt distress risk rating.}
-  \item{wb_csc_fi_tax_gd_zs}{World Bank Country Scorecard: tax revenue as \% of GDP.}
-  \item{wb_csc_fx_own_totl_fe_zs}{World Bank Country Scorecard: female account ownership at a financial institution (\% of female population 15+).}
-  \item{wb_csc_fx_own_totl_zs}{World Bank Country Scorecard: account ownership at a financial institution (\% of population 15+).}
-  \item{wb_csc_ghg_all_ghg}{World Bank Country Scorecard: total GHG emissions — all gases (MtCO2e).}
-  \item{wb_csc_it_gov_egov_xq}{World Bank Country Scorecard: UN E-Government Development Index.}
-  \item{wb_csc_it_net_user_zs}{World Bank Country Scorecard: \% of population using the internet.}
-  \item{wb_csc_ne_gdi_fprv_zs}{World Bank Country Scorecard: private investment as \% of GDP.}
-  \item{wb_csc_per_allsp_cov_pop_tot}{World Bank Country Scorecard: social protection coverage — total population (\%).}
-  \item{wb_csc_se_lpv_prim}{World Bank Country Scorecard: learning poverty — \% of children unable to read and understand a simple text by age 10.}
-  \item{wb_csc_sh_h2o_basw_zs}{World Bank Country Scorecard: access to basic drinking water (\% of population).}
-  \item{wb_csc_sh_sta_bass_zs}{World Bank Country Scorecard: access to basic sanitation (\% of population).}
-  \item{wb_csc_sh_sta_hygn_zs}{World Bank Country Scorecard: access to basic hygiene (\% of population).}
-  \item{wb_csc_sh_uhc_srvs_cv_xd}{World Bank Country Scorecard: UHC service coverage index (0-100).}
-  \item{wb_csc_sl_emp_work_fe_zs}{World Bank Country Scorecard: female employment-to-population ratio (\%).}
-  \item{wb_csc_sl_emp_work_zs}{World Bank Country Scorecard: employment-to-population ratio (\%).}
-  \item{wb_csc_sm_pop_fdip}{World Bank Country Scorecard: total forcibly displaced persons.}
-  \item{wb_csc_sn_itk_msfi_zs}{World Bank Country Scorecard: prevalence of moderate or severe food insecurity (\% of population).}
-  \item{wb_csc_sp_rod_r2km}{World Bank Country Scorecard: \% of rural population living within 2 km of an all-season road.}
+  \item{wb_csc_eg_elc_accs_zs}{World Bank Corporate Scorecard: Electricity Access (\%), rescaled.}
+  \item{wb_csc_en_clm_vuln}{World Bank Corporate Scorecard: Climate Vulnerability Index, rescaled.}
+  \item{wb_csc_er_ptd_totl_zs}{World Bank Corporate Scorecard: Protected Areas (\%); raw values, not rescaled.}
+  \item{wb_csc_fi_deb_risk}{World Bank Corporate Scorecard: Debt Distress Risk, rescaled.}
+  \item{wb_csc_fi_tax_gd_zs}{World Bank Corporate Scorecard: Tax Revenue (\% GDP), rescaled.}
+  \item{wb_csc_fx_own_totl_fe_zs}{World Bank Corporate Scorecard: Female Account Ownership (\%); raw values, not rescaled.}
+  \item{wb_csc_fx_own_totl_zs}{World Bank Corporate Scorecard: Total Account Ownership (\%); raw values, not rescaled.}
+  \item{wb_csc_ghg_all_ghg}{World Bank Corporate Scorecard: Total GHG Emissions (MtCO2e), rescaled.}
+  \item{wb_csc_it_gov_egov_xq}{World Bank Corporate Scorecard: E-Government Index, rescaled.}
+  \item{wb_csc_it_net_user_zs}{World Bank Corporate Scorecard: Internet Usage (\%); raw values, not rescaled.}
+  \item{wb_csc_ne_gdi_fprv_zs}{World Bank Corporate Scorecard: Private Investment (\% GDP); raw values, not rescaled.}
+  \item{wb_csc_per_allsp_cov_pop_tot}{World Bank Corporate Scorecard: Social Protection Coverage (\%), rescaled.}
+  \item{wb_csc_se_lpv_prim}{World Bank Corporate Scorecard: Learning Poverty (\%), rescaled.}
+  \item{wb_csc_sh_h2o_basw_zs}{World Bank Corporate Scorecard: Drinking Water Access (\%), rescaled.}
+  \item{wb_csc_sh_sta_bass_zs}{World Bank Corporate Scorecard: Sanitation Access (\%), rescaled.}
+  \item{wb_csc_sh_sta_hygn_zs}{World Bank Corporate Scorecard: Hygiene Access (\%), rescaled.}
+  \item{wb_csc_sh_uhc_srvs_cv_xd}{World Bank Corporate Scorecard: UHC Coverage Index, rescaled.}
+  \item{wb_csc_sl_emp_work_fe_zs}{World Bank Corporate Scorecard: Female Employment (\%), rescaled.}
+  \item{wb_csc_sl_emp_work_zs}{World Bank Corporate Scorecard: Total Employment (\%), rescaled.}
+  \item{wb_csc_sm_pop_fdip}{World Bank Corporate Scorecard: Displaced Persons; raw values, not rescaled.}
+  \item{wb_csc_sn_itk_msfi_zs}{World Bank Corporate Scorecard: Food Insecurity (\%), rescaled.}
+  \item{wb_csc_sp_rod_r2km}{World Bank Corporate Scorecard: Rural Road Access (\%), rescaled.}
 
-  \item{wb_debt_transp_index}{World Bank/ID4D–Debt Transparency Index (reversed where needed & rescaled).}
-  \item{wb_gfdb_oi_01}{Global Financial Development Database: Openness/Information (OI_01) sub-indicator, rescaled.}
+  \item{wb_debt_transp_index}{CLIAR (Debt Transparency): Debt transparency index, rescaled.}
+  \item{wb_gfdb_oi_01}{GFDB: Bank concentration (\%), rescaled.}
 
-  \item{wb_gtmi_cgsi}{GovTech Maturity Index: core government systems (CGSI), rescaled.}
-  \item{wb_gtmi_dcei}{GovTech Maturity Index: digital civil engagement (DCEI), rescaled.}
-  \item{wb_gtmi_gtei}{GovTech Maturity Index: government-to-enterprise (GTEI), rescaled.}
-  \item{wb_gtmi_pfm_mis}{GovTech Maturity: PFM/MIS availability, rescaled.}
-  \item{wb_gtmi_psdi}{GovTech Maturity Index: public service delivery (PSDI), rescaled.}
+  \item{wb_gtmi_cgsi}{GTMI: Core government systems index (CGSI), rescaled.}
+  \item{wb_gtmi_dcei}{GTMI: Digital citizen engagement index score, rescaled.}
+  \item{wb_gtmi_gtei}{GTMI: GovTech enablers index (GTEI), rescaled.}
+  \item{wb_gtmi_pfm_mis}{CLIAR (WB API): PFM management information systems, rescaled.}
+  \item{wb_gtmi_psdi}{GTMI: Public service delivery index (PSDI), rescaled.}
 
-  \item{wb_lpi_lp_lpi_cust_xq}{Logistics Performance Index: customs (survey), rescaled.}
+  \item{wb_lpi_lp_lpi_cust_xq}{Logistics Performance Index: Efficiency of the clearance process, rescaled.}
 
-  \item{wb_pefa_pi_2016_05}{PEFA PI-5 (2016 framework): budget documentation, rescaled.}
-  \item{wb_pefa_pi_2016_07}{PEFA PI-7: reliability of aggregate revenue, rescaled.}
-  \item{wb_pefa_pi_2016_08}{PEFA PI-8: performance information for service delivery, rescaled.}
-  \item{wb_pefa_pi_2016_10}{PEFA PI-10: public access to fiscal information, rescaled.}
-  \item{wb_pefa_pi_2016_11}{PEFA PI-11: public investment management, rescaled.}
-  \item{wb_pefa_pi_2016_12}{PEFA PI-12: public asset management, rescaled.}
-  \item{wb_pefa_pi_2016_13}{PEFA PI-13: transparency of public finances, rescaled.}
-  \item{wb_pefa_pi_2016_14}{PEFA PI-14: macro-fiscal forecasting, rescaled.}
-  \item{wb_pefa_pi_2016_15}{PEFA PI-15: fiscal strategy, rescaled.}
-  \item{wb_pefa_pi_2016_16}{PEFA PI-16: medium-term perspective in expenditure budgeting, rescaled.}
-  \item{wb_pefa_pi_2016_17}{PEFA PI-17: aggregate expenditure out-turn, rescaled.}
-  \item{wb_pefa_pi_2016_18}{PEFA PI-18: effectiveness of payroll controls, rescaled.}
-  \item{wb_pefa_pi_2016_19}{PEFA PI-19: procurement, rescaled.}
-  \item{wb_pefa_pi_2016_20}{PEFA PI-20: internal controls for non-salary expenditure, rescaled.}
-  \item{wb_pefa_pi_2016_21}{PEFA PI-21: internal audit, rescaled.}
-  \item{wb_pefa_pi_2016_22}{PEFA PI-22: public investment projects, rescaled.}
-  \item{wb_pefa_pi_2016_23}{PEFA PI-23: taxation administration, rescaled.}
-  \item{wb_pefa_pi_2016_24}{PEFA PI-24: accounting and reporting, rescaled.}
-  \item{wb_pefa_pi_2016_25}{PEFA PI-25: external audit, rescaled.}
-  \item{wb_pefa_pi_2016_26}{PEFA PI-26: legislative scrutiny of audit reports, rescaled.}
-  \item{wb_pefa_pi_2016_27}{PEFA PI-27: debt management, rescaled.}
-  \item{wb_pefa_pi_2016_28}{PEFA PI-28: fiscal risk reporting, rescaled.}
-  \item{wb_pefa_pi_2016_29}{PEFA PI-29: annual financial reports, rescaled.}
-  \item{wb_pefa_pi_2016_30}{PEFA PI-30: financial data integrity, rescaled.}
+  \item{wb_pefa_pi_2016_05}{PEFA PI-5: Budget documentation, rescaled.}
+  \item{wb_pefa_pi_2016_07}{PEFA PI-7: Transfers to subnational governments, rescaled.}
+  \item{wb_pefa_pi_2016_08}{PEFA PI-8: Performance information for service delivery, rescaled.}
+  \item{wb_pefa_pi_2016_10}{PEFA PI-10: Fiscal risk reporting, rescaled.}
+  \item{wb_pefa_pi_2016_11}{PEFA PI-11: Public investment management, rescaled.}
+  \item{wb_pefa_pi_2016_12}{PEFA PI-12: Public asset management, rescaled.}
+  \item{wb_pefa_pi_2016_13}{PEFA PI-13: Debt management, rescaled.}
+  \item{wb_pefa_pi_2016_14}{PEFA PI-14: Macroeconomic and fiscal forecasting, rescaled.}
+  \item{wb_pefa_pi_2016_15}{PEFA PI-15: Fiscal strategy, rescaled.}
+  \item{wb_pefa_pi_2016_16}{PEFA PI-16: Medium term perspective in expenditure budgeting, rescaled.}
+  \item{wb_pefa_pi_2016_17}{PEFA PI-17: Budget preparation process, rescaled.}
+  \item{wb_pefa_pi_2016_18}{PEFA PI-18: Legislative scrutiny of budgets, rescaled.}
+  \item{wb_pefa_pi_2016_19}{PEFA PI-19: Revenue administration, rescaled.}
+  \item{wb_pefa_pi_2016_20}{PEFA PI-20: Accounting for revenues, rescaled.}
+  \item{wb_pefa_pi_2016_21}{PEFA PI-21: Predictability of in-year resource allocation, rescaled.}
+  \item{wb_pefa_pi_2016_22}{PEFA PI-22: Expenditure arrears, rescaled.}
+  \item{wb_pefa_pi_2016_23}{PEFA PI-23: Payroll controls, rescaled.}
+  \item{wb_pefa_pi_2016_24}{PEFA PI-24: Procurement, rescaled.}
+  \item{wb_pefa_pi_2016_25}{PEFA PI-25: Internal controls on nonsalary expenditure, rescaled.}
+  \item{wb_pefa_pi_2016_26}{PEFA PI-26: Internal audit effectiveness, rescaled.}
+  \item{wb_pefa_pi_2016_27}{PEFA PI-27: Financial data integrity, rescaled.}
+  \item{wb_pefa_pi_2016_28}{PEFA PI-28: In-year budget reports, rescaled.}
+  \item{wb_pefa_pi_2016_29}{PEFA PI-29: Annual financial reports, rescaled.}
+  \item{wb_pefa_pi_2016_30}{PEFA PI-30: External audit, rescaled.}
 
-  \item{wb_wbl_entrepreneurship}{Women, Business & the Law: Entrepreneurship score, rescaled.}
-  \item{wb_wbl_labor}{WBL: Labor score, rescaled.}
-  \item{wb_wbl_social}{WBL: Parenthood/Social protection score, rescaled.}
+  \item{wb_wbl_entrepreneurship}{WBL: Women, business and law entrepreneurship index, rescaled.}
+  \item{wb_wbl_labor}{CLIAR (WBL): Women's labor equality index, rescaled.}
+  \item{wb_wbl_social}{CLIAR (WBL): Women's social equality index, rescaled.}
 
-  \item{wdi_sepretcaqzs}{WDI: secondary education – trained teachers (quality), rescaled.}
-  \item{wdi_seprmenrltczs}{WDI: primary enrollment – net rate (male), rescaled.}
-  \item{wdi_seprmtcaqzs}{WDI: primary education – trained teachers (quality), rescaled.}
-  \item{wdi_sesecenrltczs}{WDI: secondary enrollment – net rate, rescaled.}
-  \item{wdi_sesectcaqzs}{WDI: secondary education – trained teachers (quality), rescaled.}
-  \item{wdi_shstaanvczs}{WDI: child immunization coverage (aggregate), rescaled.}
-  \item{wdi_shstabrtczs}{WDI: births attended by skilled staff, rescaled.}
-  \item{wdi_spregbrthzs}{WDI: birth registration completeness, rescaled.}
+  \item{wdi_sepretcaqzs}{WDI: Trained teachers in preprimary education (\% of total teachers), rescaled.}
+  \item{wdi_seprmenrltczs}{WDI: Pupil-teacher ratio, primary, rescaled.}
+  \item{wdi_seprmtcaqzs}{WDI: Trained teachers in primary education (\% of total teachers), rescaled.}
+  \item{wdi_sesecenrltczs}{WDI: Pupil-teacher ratio, secondary, rescaled.}
+  \item{wdi_sesectcaqzs}{WDI: Trained teachers in secondary education (\% of total teachers), rescaled.}
+  \item{wdi_shstaanvczs}{WDI: Pregnant women receiving prenatal care (\%), rescaled.}
+  \item{wdi_shstabrtczs}{WDI: Births attended by skilled health staff (\% of total), rescaled.}
+  \item{wdi_spregbrthzs}{WDI: Completeness of birth registration (\%), rescaled.}
 
-  \item{wjp_rol_1}{WJP Rule of Law: constraints on government powers, rescaled.}
-  \item{wjp_rol_2}{WJP: absence of corruption (overall), rescaled.}
-  \item{wjp_rol_2_2}{WJP: absence of corruption – executive, rescaled.}
-  \item{wjp_rol_3_1}{WJP: open government – publicized laws/data, rescaled.}
-  \item{wjp_rol_3_2}{WJP: open government – right to information, rescaled.}
-  \item{wjp_rol_3_4}{WJP: open government – complaint mechanisms, rescaled.}
-  \item{wjp_rol_4_3}{WJP: fundamental rights – due process, rescaled.}
-  \item{wjp_rol_4_4}{WJP: fundamental rights – freedom of expression, rescaled.}
-  \item{wjp_rol_4_5}{WJP: fundamental rights – freedom of association, rescaled.}
-  \item{wjp_rol_4_6}{WJP: fundamental rights – labor rights, rescaled.}
-  \item{wjp_rol_4_7}{WJP: fundamental rights – non-discrimination, rescaled.}
-  \item{wjp_rol_4_8}{WJP: fundamental rights – due process in civil justice, rescaled.}
-  \item{wjp_rol_6}{WJP: regulatory enforcement (overall), rescaled.}
-  \item{wjp_rol_6_2}{WJP: regulatory enforcement – no improper influence, rescaled.}
-  \item{wjp_rol_6_6}{WJP: regulatory enforcement – sanctions/penalties, rescaled.}
-  \item{wjp_rol_7_1}{WJP: civil justice – accessibility/affordability, rescaled.}
-  \item{wjp_rol_7_5}{WJP: civil justice – impartiality, rescaled.}
-  \item{wjp_rol_7_6}{WJP: civil justice – effective enforcement, rescaled.}
-  \item{wjp_rol_7_7}{WJP: civil justice – ADR/mediation, rescaled.}
-  \item{wjp_rol_8_1}{WJP: criminal justice – effective investigations, rescaled.}
-  \item{wjp_rol_8_2}{WJP: criminal justice – timely/independent adjudication, rescaled.}
-  \item{wjp_rol_8_4}{WJP: criminal justice – due process rights, rescaled.}
+  \item{wjp_rol_1}{WJP: Constraints on government powers, rescaled.}
+  \item{wjp_rol_2}{WJP: Absence of corruption, rescaled.}
+  \item{wjp_rol_2_2}{WJP: Judicial branch corruption, rescaled.}
+  \item{wjp_rol_3_1}{WJP: Publicized laws and government data, rescaled.}
+  \item{wjp_rol_3_2}{WJP: Right to information, rescaled.}
+  \item{wjp_rol_3_4}{WJP: Complaint mechanisms, rescaled.}
+  \item{wjp_rol_4_3}{WJP: Due process of law and rights of the accused, rescaled.}
+  \item{wjp_rol_4_4}{WJP: Freedom of opinion and expression, rescaled.}
+  \item{wjp_rol_4_5}{WJP: Freedom of belief and religion, rescaled.}
+  \item{wjp_rol_4_6}{WJP: Freedom from arbitrary interference with privacy, rescaled.}
+  \item{wjp_rol_4_7}{WJP: Freedom of assembly and association, rescaled.}
+  \item{wjp_rol_4_8}{WJP: Fundamental labor rights are effectively guaranteed, rescaled.}
+  \item{wjp_rol_6}{WJP: Regulatory enforcement, rescaled.}
+  \item{wjp_rol_6_2}{WJP: Government regulations are applied and enforced without improper influence, rescaled.}
+  \item{wjp_rol_6_6}{WJP: Expropriation without lawful process and adequate compensation, rescaled.}
+  \item{wjp_rol_7_1}{WJP: People can access and afford civil justice, rescaled.}
+  \item{wjp_rol_7_5}{WJP: Civil justice is not subject to unreasonable delays, rescaled.}
+  \item{wjp_rol_7_6}{WJP: Civil justice is effectively enforced, rescaled.}
+  \item{wjp_rol_7_7}{WJP: Alternative dispute resolution mechanisms, rescaled.}
+  \item{wjp_rol_8_1}{WJP: Criminal investigation system is effective, rescaled.}
+  \item{wjp_rol_8_2}{WJP: Criminal adjudication system is timely and effective, rescaled.}
+  \item{wjp_rol_8_4}{WJP: Criminal system is impartial, rescaled.}
 
-  \item{wdi_nygdppcapppkd}{GDP per capita, PPP (constant, log used downstream) – raw level (not rescaled).}
+  \item{wdi_nygdppcapppkd}{WDI: GDP per capita, PPP (constant international $); raw level, not rescaled.}
   \item{log_gdp}{Natural log of GDP per capita (PPP).}
 
-  \item{vars_anticorruption_avg}{Family average: anti-corruption.}
-  \item{vars_climate_avg}{Family average: climate.}
-  \item{vars_digital_avg}{Family average: digital government.}
-  \item{vars_hrm_avg}{Family average: public employment/HRM.}
-  \item{vars_leg_avg}{Family average: legislative & legal institutions.}
-  \item{vars_mkt_avg}{Family average: market regulation/competition.}
-  \item{vars_pfm_avg}{Family average: public financial management.}
-  \item{vars_pol_avg}{Family average: political institutions/participation.}
-  \item{vars_social_avg}{Family average: social outcomes/inclusion.}
-  \item{vars_transp_avg}{Family average: transparency/open government.}
+  \item{vars_anticorruption_avg}{Family average: Degree of Integrity.}
+  \item{vars_climate_avg}{Family average: Energy and Environment Institutions.}
+  \item{vars_digital_avg}{Family average: Digital and Data Institutions.}
+  \item{vars_hrm_avg}{Family average: Public Human Resource Management Institutions.}
+  \item{vars_leg_avg}{Family average: Justice Institutions.}
+  \item{vars_mkt_avg}{Family average: Business Environment.}
+  \item{vars_pfm_avg}{Family average: Public Finance Institutions.}
+  \item{vars_pol_avg}{Family average: Political Institutions.}
+  \item{vars_social_avg}{Family average: Social Institutions.}
+  \item{vars_transp_avg}{Family average: Transparency and Accountability Institutions.}
 }
 }
 \source{

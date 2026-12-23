@@ -5,7 +5,7 @@
 \alias{vdem_data}
 \title{V-Dem Core Indicators, Version 16}
 \format{
-A data frame with 6,219 rows and 49 variables:
+A data frame with 6,219 rows and 50 variables:
 \describe{
   \item{country_code}{Three‑letter World Bank3 country code.}
   \item{year}{Calendar year.}
@@ -56,6 +56,7 @@ A data frame with 6,219 rows and 49 variables:
   \item{vdem_core_v2xed_ed_con}{Education system content control (`v2xed_ed_con`).}
   \item{vdem_core_v2edteautonomy}{Teacher autonomy in education (`v2edteautonomy`).}
   \item{vdem_core_v2edteunionindp}{Independence of teachers’ unions (`v2edteunionindp`).}
+  \item{vdem_core_v2strenadm}{Bureaucratic remuneration: extent to which state administrators are salaried employees (`v2strenadm`).}
 }
 }
 \source{
@@ -65,6 +66,6 @@ Varieties of Democracy (V‑Dem) Institute. 2026. V‑Dem v16 Dataset. \url{http
 vdem_data
 }
 \description{
-A country–year panel of 47 core indicators from the Varieties of Democracy (V‑Dem) 2026 release, processed for the CLIAR ETL pipeline.
+A country–year panel of 48 core indicators from the Varieties of Democracy (V‑Dem) 2026 release, processed for the CLIAR ETL pipeline.
 }
 \keyword{datasets}
