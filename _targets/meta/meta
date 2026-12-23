@@ -55,7 +55,6 @@ debt_transparency_input_files|stem|dbcf8d0174a370cc|9805d713a441c8e6|2c530c1562a
 update_metadata_script|stem|afde68d599a43f47|2b15004088f4646c|2c530c1562a7fbd1|1019938625|etl/00-update_metadata.R|t20808.9175165927s|s7762b|7762|file|local|vector|||15.69||
 db_variables_updated_file|stem|1b4cb3328a817e9e|a279b97b0c9fe013|df8e97930067382b|1576923689|C:/Users/wb438023/github/cliaretl/data-raw/output/db_variables_2026_updated.rds|t20808.9193516512s|s320535b|320535|file|local|vector|||9.11||
 wb_enterprise_script|stem|2ca0af0b0a787601|5889419cc86bfce5|2c530c1562a7fbd1|-1204917961|data-raw/source/wb_enterprise.R|t20809.6759928832s|s2862b|2862|file|local|vector|||29.24||
-ref_year|object|be7158fb2a3aa7d6
 country_list_script|stem|6b72c4ce1c20b097|1767c9eb9060cc3c|2c530c1562a7fbd1|-2040025668|data-raw/source/country_list.R|t20809.8299350112s|s6007b|6007|file|local|vector|||37.5||
 compiled_indicators_script|stem|1cd236cf0f844076|5da0e6ba1f3f84d3|2c530c1562a7fbd1|1298804645|etl/02-compiled_indicators_panel.R|t20809.8198723427s|s14416b|14416|file|local|vector|||0||
 country_list_env|stem|164ac96bb6449819|0fb78d0d03895c64|52f29e1eb10ff823|887223380||t20809.8325746105s|s15944b|15944|rds|local|vector|||5.39||
@@ -95,3 +94,4 @@ ctf_qc_env|stem|823b3b0fa009e54b|fc304e2cb7de9d58|cc971f534d058235|-1920146711||
 closeness_to_frontier_dynamic|stem|ed97da1fb86d9af8|6f34c8836a7cb2ce|3dbc18afca98f97c|-1546947933||t20809.8458113499s|s701862b|701862|rds|local|vector|||0||
 closeness_to_frontier_static|stem|90b3bd495ad66370|41508682ae0861eb|3dbc18afca98f97c|-325663715||t20809.8458156825s|s127659b|127659|rds|local|vector|||0||
 indicators_map|stem|8b198b613b288757|c06a5d348bd1dc84|6f9aee7df818e651|-654970461|C:/Users/wb438023/github/cliaretl/inst/extdata/indicators_map.rds|t20809.8467024253s|s2810114b|2810114|file|local|vector|||76.56||
+ref_year|object|be7158fb2a3aa7d6
